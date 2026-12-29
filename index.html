@@ -285,7 +285,7 @@ body.strikeboss.nobar #boss-bar { top: max(10px, env(safe-area-inset-top)); }
 #char-head { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 10px; flex-shrink: 0; }
 #char-head h2 { margin: 0; font-size: 20px; letter-spacing: 1.5px; }
 #char-sub { font-size: 12px; color: #9fb3cc; margin-top: 3px; }
-#char-grid { display: flex; flex-direction: row; gap: 10px; justify-content: center; align-items: stretch; flex: 1; min-height: 0; max-width: 960px; width: 100%; margin: 0 auto; }
+#char-grid { display: flex; flex-direction: row; gap: 10px; justify-content: center; align-items: stretch; flex: 1 0 auto; min-height: min-content; max-width: 960px; width: 100%; margin: 0 auto; }
 .char-card { flex: 1; min-width: 0; background: rgba(18,24,36,0.92); border: 2px solid #334; border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 8px; box-sizing: border-box; transition: border-color 0.15s, transform 0.12s; }
 .char-card.active { box-shadow: 0 0 18px rgba(102,221,255,0.22); }
 .char-card.pick { cursor: pointer; }
@@ -318,7 +318,7 @@ body.strikeboss.nobar #boss-bar { top: max(10px, env(safe-area-inset-top)); }
 #char-del-box button { min-height: 48px; padding: 10px 18px; border-radius: 8px; font-size: 14px; font-weight: 800; cursor: pointer; border: 1px solid #556; background: #2a3342; color: #fff; }
 #char-del-confirm { background: #b82c2c !important; border-color: #f66 !important; }
 @media (orientation: portrait) {
-  #char-grid { flex-direction: column; }
+  #char-grid { flex-direction: column; justify-content: flex-start; }
   .char-card { flex-direction: row; align-items: center; flex: none; }
   .char-card.empty { flex-direction: column; }
   .char-thumb { width: 84px; height: 112px; }
@@ -329,6 +329,39 @@ body.strikeboss.nobar #boss-bar { top: max(10px, env(safe-area-inset-top)); }
   #char-head { margin-bottom: 6px; }
   #char-head h2 { font-size: 17px; }
   .char-card { padding: 8px; gap: 5px; }
+}
+/* v12.1: small screens. The grid never shrinks below its cards (no overlap); the overlay scrolls instead. */
+@media (max-width: 380px) and (orientation: portrait) {
+  #char-overlay { padding-left: 8px; padding-right: 8px; }
+  #char-head { margin-bottom: 6px; }
+  #char-head h2 { font-size: 18px; }
+  #char-grid { gap: 8px; }
+  .char-card { padding: 7px; gap: 6px; }
+  .char-thumb { width: 64px; height: 86px; }
+  .char-name { font-size: 15px; }
+  .char-acts { min-width: 92px; }
+  .char-play-btn, .char-create-btn { padding: 8px 10px; font-size: 14px; }
+  .char-del-btn { padding: 6px 6px; font-size: 10px; }
+  #char-foot { margin-top: 8px; gap: 8px; }
+}
+@media (max-height: 430px) and (orientation: landscape) {
+  #char-overlay { padding-top: max(6px, env(safe-area-inset-top)); padding-bottom: max(6px, env(safe-area-inset-bottom)); }
+  #char-head h2 { font-size: 16px; }
+  #char-sub { font-size: 11px; margin-top: 1px; }
+  #char-grid { gap: 8px; }
+  .char-card { padding: 6px; gap: 3px; }
+  .char-thumb { height: 76px; }
+  .char-name { font-size: 15px; }
+  .char-info { gap: 2px; }
+  .char-role, .char-kit { line-height: 1.25; }
+  .char-acts { gap: 5px; }
+  .char-confirm-btn { min-height: 48px; padding: 8px 22px; }
+  #char-foot { margin-top: 6px; }
+}
+@media (max-height: 340px) and (orientation: landscape) {
+  .char-thumb { height: 58px; }
+  .char-role { display: none; }
+  .char-time { font-size: 10px; }
 }
 </style>
 </head>
@@ -1021,6 +1054,7 @@ function deleteCharacter(idx) {
 }
 function switchCharacter(idx) {
   if (idx < 0 || idx >= characters.length) return false;
+  if (typeof waveState !== 'undefined' && waveState !== 'select') return false;   // v12.1: no character switching during an activity
   syncActiveChar();
   if (characters[activeChar]) characters[activeChar].lastPlayed = Date.now();
   hydrateActiveChar(idx);
@@ -1154,7 +1188,7 @@ function starterGear() {
 // =====================================================================
 const SAVE_KEY = 'dfps_save';
 const SAVE_VERSION = 8;   // v8 (v12 / CL-1): characters[] + activeChar (Destiny-style character slots + shared inventory)
-const GAME_BUILD = 'v12';
+const GAME_BUILD = 'v12.1';
 const LEGACY_SAVE_KEY = 'dungeonfps.save.v2';        // v2-destiny .. v5-nostick wrote {v:2,...} here
 const LEGACY_SETTINGS_KEY = 'dungeonfps.settings.v1'; // v3-controls .. v5-nostick wrote settings here
 const BACKUP_PREFIX = 'dfps_backup_';
@@ -1327,6 +1361,7 @@ function normalizeItem(i, seen) {
   if (!isObj(i)) return null;
   if (i.kind !== 'weapon' && i.kind !== 'armor') return { unknown: true };
   let id = (typeof i.id === 'string' && i.id.length && i.id.length < 40) ? i.id : uid();
+  if (seen[id] && seen.dropDup) return null;   // v12.1: an exact duplicate record (same uid) is dropped, never copied under a new uid
   while (seen[id]) id = uid();
   const rarity = Math.round(num(i.rarity, 0, 0, 3)), power = Math.round(num(i.power, 100, 1, Math.min(MAX_POWER, POWER_CAP)));
   const perks = Array.isArray(i.perks) ? i.perks.filter(p => typeof p === 'string').slice(0, 6) : [];
@@ -1382,7 +1417,7 @@ function normalizeStock(stock, invSeen, w) {
 const SAVE_KNOWN = { saveVersion: 1, characters: 1, activeChar: 1, player: 1, progress: 1, inventory: 1, equip: 1, mats: 1, inter: 1, settings: 1, collection: 1, unknownItems: 1, meta: 1, extra: 1, _from: 1 };
 function sanitizeSave(o) {
   const pr = isObj(o.progress) ? o.progress : {};
-  const seen = {}, inv = [], unknown = Array.isArray(o.unknownItems) ? o.unknownItems.slice(0, 200) : [];
+  const seen = { dropDup: true }, inv = [], unknown = Array.isArray(o.unknownItems) ? o.unknownItems.slice(0, 200) : [];
   for (const raw of (Array.isArray(o.inventory) ? o.inventory : []).slice(0, 400)) {
     const it = normalizeItem(raw, seen);
     if (!it) continue;
@@ -1517,11 +1552,35 @@ function loadGame() {
     hydrateActiveChar(activeChar);
     if (!equip.kinetic && !equip.energy && !equip.power) {
       const raw = lsGet(SAVE_KEY); if (raw) backupRaw(raw, 'noweapon');
-      const k = makeWeapon('pistol', 0, 100), e = makeWeapon('plasma', 0, 100);
-      inventory.push(k, e); equip.kinetic = k.id; equip.energy = e.id;
-      for (const sl of ARMOR_SLOTS) if (!equip[sl]) { const a = makeArmor(sl, 0, 100); inventory.push(a); equip[sl] = a.id; }
-      player.activeSlot = 'kinetic'; syncActiveChar();
-      saveNotes.push('Your save had no usable weapon, so you were given a starter loadout. Progress was kept (backup saved).');
+      // v12.1: never exceed MAX_INV. Use free vault items first, grant new starter gear only while there is room,
+      // then (vault full, no free weapon) borrow a weapon from another character that keeps at least one.
+      const slots = WEAPON_SLOTS.concat(ARMOR_SLOTS);
+      const freeFor = sl => { let best = null; for (const i of inventory) { if (i.slot !== sl || equippedOwner(i)) continue; if (!best || i.power > best.power || (i.power === best.power && i.rarity > best.rarity)) best = i; } return best; };
+      const exoIn = (group, sl) => group.some(s => { if (s === sl) return false; const x = getItem(equip[s]); return x && x.rarity === 3; });
+      const fillFree = () => { for (const sl of slots) { if (getItem(equip[sl])) continue; const group = WEAPON_SLOTS.includes(sl) ? WEAPON_SLOTS : ARMOR_SLOTS; let best = null;
+        for (const i of inventory) { if (i.slot !== sl || equippedOwner(i)) continue; if (i.rarity === 3 && exoIn(group, sl)) continue;
+          if (!best || i.power > best.power || (i.power === best.power && i.rarity > best.rarity)) best = i; }
+        if (best) equip[sl] = best.id; } };
+      const hasWeapon = () => WEAPON_SLOTS.some(s => !!getItem(equip[s]));
+      fillFree();
+      let granted = 0;
+      const grant = (it, sl) => { if (inventory.length >= MAX_INV) return; inventory.push(it); equip[sl] = it.id; granted++; };
+      if (!hasWeapon()) { grant(makeWeapon('pistol', 0, 100), 'kinetic'); grant(makeWeapon('plasma', 0, 100), 'energy'); }
+      for (const sl of ARMOR_SLOTS) if (!getItem(equip[sl])) grant(makeArmor(sl, 0, 100), sl);
+      fillFree();
+      if (!hasWeapon()) {
+        for (let ci = 0; ci < characters.length && !hasWeapon(); ci++) {
+          if (ci === activeChar) continue;
+          const oe = characters[ci].equip; if (!oe) continue;
+          const owned = WEAPON_SLOTS.filter(s => !!getItem(oe[s]));
+          if (owned.length < 2) continue;
+          const s = owned[owned.length - 1];
+          equip[getItem(oe[s]).slot] = oe[s]; oe[s] = null;
+        }
+      }
+      player.activeSlot = equip.kinetic ? 'kinetic' : (equip.energy ? 'energy' : (equip.power ? 'power' : 'kinetic'));
+      syncActiveChar();
+      saveNotes.push(granted ? 'Your save had no usable weapon, so you were given a starter loadout. Progress was kept (backup saved).' : 'Your character had no usable weapon, so available vault gear was equipped. Progress was kept (backup saved).');
     }
   } else {
     equip = emptyEquip();
@@ -3761,8 +3820,22 @@ function updatePlayerRegen(dt) {
 //  WEAPONS: viewmodel, shooting, swapping
 // =====================================================================
 let weaponMesh = null, kick = 0, flashMesh = null, flashT = 0;
+// v12.1: free the previous viewmodel's geometries/materials (all created per refresh; shared ones are skipped)
+function disposeWeaponModel(root) {
+  if (!root) return;
+  const shared = r => !!(r && r.userData && r.userData.shared);
+  root.traverse(o => {
+    if (o.geometry && !shared(o.geometry)) o.geometry.dispose();
+    const ms = Array.isArray(o.material) ? o.material : (o.material ? [o.material] : []);
+    for (const m of ms) {
+      if (shared(m)) continue;
+      for (const k in m) { const v = m[k]; if (v && v.isTexture && !shared(v)) v.dispose(); }
+      m.dispose();
+    }
+  });
+}
 function refreshWeaponModel() {
-  if (weaponMesh) camera.remove(weaponMesh);
+  if (weaponMesh) { camera.remove(weaponMesh); disposeWeaponModel(weaponMesh); weaponMesh = null; flashMesh = null; }
   const w = curWeapon(); if (!w) { weaponMesh = null; return; }
   const g = new THREE.Group(), def = EXOTIC_WEAPONS[exoId(w)];
   const big = w.slot === 'power';
@@ -4148,17 +4221,26 @@ function stepClassMovement(ent, I, dt, mx, mz) {
     return true;
   }
   if (m.kind === 'glide') {
-    const stepX = mx * 11 * dt, stepZ = mz * 11 * dt;
+    // v12.1: while rising (the hop, or a jump already going up) use normal movement + normal gravity; glide physics only once velocity.y <= 0
+    const rising = st.velocity.y > 0;
+    let hspd = 11;
+    if (rising) {
+      const dune = ent.local && st.armorPerks && st.armorPerks.dune ? 1 + AEV('dune', 'spd') : 1;
+      const slamSlow = (gt < (st.slamSlowUntil || 0)) ? 0.8 : 1;
+      hspd = (st.sprinting ? 16.2 * dune : 9) * (st.speedMult || 1) * slamSlow;
+    }
+    const stepX = mx * hspd * dt, stepZ = mz * hspd * dt;
     const dist = Math.hypot(stepX, stepZ), n = Math.max(1, Math.ceil(dist / 0.38));
     for (let s = 0; s < n; s++) {
       p.x = clamp(p.x + stepX / n, WORLD.x0 + 0.5, WORLD.x1 - 0.5);
       p.z = clamp(p.z + stepZ / n, WORLD.z0 + 0.5, WORLD.z1 - 0.5);
       pushOut(p, 0.45);
     }
-    st.velocity.y = Math.max(-2.0, st.velocity.y - 41.4 * 0.12 * dt);
+    if (rising) st.velocity.y -= 41.4 * dt;
+    else st.velocity.y = Math.max(-2.0, st.velocity.y - 41.4 * 0.12 * dt);
     p.y += st.velocity.y * dt;
     const fl = 1.6 + groundAt(p.x, p.z);
-    m.left -= dt;
+    if (!rising) m.left -= dt;   // the 2.5 s glide timer counts only gliding time
     if (p.y <= fl) {
       p.y = fl; st.grounded = true; st.jumps = 2; st.velocity.y = 0;
       classMoveState = null; player.classCdMax = classMoveCdTime(); player.classCd = player.classCdMax;
@@ -8185,6 +8267,7 @@ function renderCharOverlay() {
     confBtn.onclick = () => {
       if (forced) {
         const c = characters[charForcedIdx];
+        if (c && c.cls !== null && c.cls !== undefined) { charUiMode = 'slots'; renderCharOverlay(); return; }   // v12.1: class is locked once set
         if (c) { c.cls = charPickSel; c.lastPlayed = Date.now(); hydrateActiveChar(charForcedIdx); saveGame(); }
         charUiMode = 'slots';
         renderCharOverlay();
