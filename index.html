@@ -278,6 +278,58 @@ body.strikeboss.nobar #boss-bar { top: max(10px, env(safe-area-inset-top)); }
 /* v8: HUD legibility on light arenas (Lattice Atrium): double dark halo on all HUD text */
 #ui, #status, #level-ui, #perkhud, #revives, #objhud, #toast, #banner, .dmg, .mk { text-shadow: 0 0 3px #000, 0 1px 2px #000, 0 0 7px rgba(0,0,0,0.75); }
 .eb.named{overflow:visible}.eb .nm{position:absolute;bottom:9px;left:50%;transform:translateX(-50%);white-space:nowrap;font:600 10px sans-serif;color:#ffd45a;text-shadow:0 0 3px #000}
+
+.btn.classabil { background: rgba(24,30,42,0.72); border: 2px solid #ff7a2a; font-size: 10px; font-weight: 800; letter-spacing: 0.4px; }
+.inv-item .tag.other { background: #364560; color: #b8dcff; margin-left: 6px; }
+#char-overlay { display: none; position: fixed; inset: 0; z-index: 230; flex-direction: column; background: radial-gradient(ellipse at 50% 20%, #1a2436 0%, #090c12 85%); color: #fff; padding: max(12px, env(safe-area-inset-top)) 14px max(12px, env(safe-area-inset-bottom)); box-sizing: border-box; overflow-y: auto; }
+#char-head { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 10px; flex-shrink: 0; }
+#char-head h2 { margin: 0; font-size: 20px; letter-spacing: 1.5px; }
+#char-sub { font-size: 12px; color: #9fb3cc; margin-top: 3px; }
+#char-grid { display: flex; flex-direction: row; gap: 10px; justify-content: center; align-items: stretch; flex: 1; min-height: 0; max-width: 960px; width: 100%; margin: 0 auto; }
+.char-card { flex: 1; min-width: 0; background: rgba(18,24,36,0.92); border: 2px solid #334; border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 8px; box-sizing: border-box; transition: border-color 0.15s, transform 0.12s; }
+.char-card.active { box-shadow: 0 0 18px rgba(102,221,255,0.22); }
+.char-card.pick { cursor: pointer; }
+.char-card.empty { justify-content: center; align-items: center; text-align: center; border-style: dashed; border-color: #3a4659; }
+.char-thumb { width: 100%; height: 140px; display: flex; align-items: center; justify-content: center; background: #0d131d; border-radius: 8px; overflow: hidden; flex-shrink: 0; }
+.char-thumb img { height: 100%; width: auto; object-fit: contain; display: block; }
+.char-info { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.char-name { font-size: 16px; font-weight: 800; letter-spacing: 0.5px; display: flex; justify-content: space-between; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+.char-name small { font-size: 11px; color: #9ab; font-weight: 600; }
+.char-meta { font-size: 12px; color: #d8e4f4; }
+.char-time { font-size: 11px; color: #8c9eb4; }
+.char-role { font-size: 12px; color: #d0dce8; line-height: 1.35; }
+.char-kit { font-size: 11px; color: #9fb3cc; line-height: 1.4; margin-top: 2px; }
+.char-empty-lbl { font-size: 14px; font-weight: 800; color: #9fb3cc; letter-spacing: 1px; }
+.char-empty-sub { font-size: 12px; color: #7e8fa6; max-width: 220px; line-height: 1.35; }
+.char-acts { display: flex; flex-direction: column; gap: 6px; margin-top: auto; }
+.char-play-btn, .char-create-btn, .char-confirm-btn, .char-back-btn { min-height: 48px; padding: 10px 16px; border: 0; border-radius: 8px; font-size: 15px; font-weight: 800; color: #0a0e14; cursor: pointer; letter-spacing: 0.6px; }
+.char-create-btn { background: #2d8a56; color: #fff; width: 100%; max-width: 200px; }
+.char-confirm-btn { min-height: 56px; padding: 12px 26px; font-size: 16px; }
+.char-back-btn { background: #2b3444; color: #fff; border: 1px solid #4a5870; }
+.char-del-btn { position: relative; overflow: hidden; min-height: 48px; padding: 8px 10px; border-radius: 8px; border: 1px solid #6b3030; background: #2a1416; color: #ffb3b3; font-size: 11px; font-weight: 700; cursor: pointer; user-select: none; -webkit-user-select: none; }
+.char-del-btn .fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0%; background: rgba(230,60,60,0.65); pointer-events: none; }
+.char-del-btn span:last-child { position: relative; z-index: 1; }
+#char-foot { display: flex; justify-content: center; gap: 12px; margin-top: 10px; flex-shrink: 0; }
+#char-del-modal { display: none; position: fixed; inset: 0; z-index: 250; background: rgba(0,0,0,0.78); align-items: center; justify-content: center; padding: 16px; }
+#char-del-box { background: #141b28; border: 2px solid #c44; border-radius: 12px; padding: 18px; max-width: 380px; width: 100%; color: #fff; text-align: center; }
+#char-del-box h3 { margin: 0 0 8px; color: #ff8080; }
+#char-del-body { font-size: 13px; color: #d8e4f4; line-height: 1.45; margin-bottom: 14px; }
+#char-del-box .prow { display: flex; gap: 10px; justify-content: center; }
+#char-del-box button { min-height: 48px; padding: 10px 18px; border-radius: 8px; font-size: 14px; font-weight: 800; cursor: pointer; border: 1px solid #556; background: #2a3342; color: #fff; }
+#char-del-confirm { background: #b82c2c !important; border-color: #f66 !important; }
+@media (orientation: portrait) {
+  #char-grid { flex-direction: column; }
+  .char-card { flex-direction: row; align-items: center; flex: none; }
+  .char-card.empty { flex-direction: column; }
+  .char-thumb { width: 84px; height: 112px; }
+  .char-acts { min-width: 100px; }
+}
+@media (max-height: 430px) and (orientation: landscape) {
+  .char-thumb { height: 104px; }
+  #char-head { margin-bottom: 6px; }
+  #char-head h2 { font-size: 17px; }
+  .char-card { padding: 8px; gap: 5px; }
+}
 </style>
 </head>
 <body>
@@ -312,6 +364,7 @@ body.strikeboss.nobar #boss-bar { top: max(10px, env(safe-area-inset-top)); }
 <div id="joy-base"><div id="joystick-knob"></div></div>
 <div id="look-zone"></div>
 <div id="btn-container">
+  <div class="btn classabil" id="class-btn">CHARGE</div>
   <div class="btn super" id="super-btn">SUPER</div>
   <div class="btn ability" id="grenade-btn">NADE</div>
   <div class="btn swap" id="swap-btn">SWAP</div>
@@ -322,9 +375,9 @@ body.strikeboss.nobar #boss-bar { top: max(10px, env(safe-area-inset-top)); }
   <h2>PAUSED</h2>
   <div id="pause-info" style="color:#ffd45a;margin-bottom:6px"></div>
   <div id="ios-hint">Tip: iPhone browsers have no full-screen mode. Tap Share &rarr; Add to Home Screen, then open Dungeon FPS from that icon for a bar-free view.</div>
-  <div class="prow"><button id="resume-btn">Resume</button><button id="inv-btn">Inventory / Gear</button><button id="set-btn">Settings</button><button id="missions-btn">Missions</button><button id="leave-strike-btn" style="display:none">Leave Strike</button></div>
+  <div class="prow"><button id="resume-btn">Resume</button><button id="inv-btn">Inventory / Gear</button><button id="set-btn">Settings</button><button id="missions-btn">Missions</button><button id="switch-char-btn">Switch Character</button><button id="leave-strike-btn" style="display:none">Leave Strike</button></div>
   <div class="prow"><button id="export-btn" class="small">Export Save</button><button id="import-btn" class="small">Import Save</button><button id="reset-btn" class="small">Reset progress</button><button id="restore-btn" class="small">Restore backup save</button></div>
-  <div id="save-note">Each link has its own storage - use Export/Import to carry progress to a new version. Save format v7.</div>
+  <div id="save-note">Each link has its own storage - use Export/Import to carry progress to a new version. Save format v8.</div>
 </div>
 <div id="save-overlay">
   <h2 id="save-title">EXPORT SAVE</h2>
@@ -375,8 +428,20 @@ body.strikeboss.nobar #boss-bar { top: max(10px, env(safe-area-inset-top)); }
 
 <div id="objhud"><div class="ot" id="obj-title"></div><div class="ob"><i id="obj-fill"></i></div><div class="oi"><span id="obj-timer"></span> <b class="st" id="obj-state"></b></div></div>
 <div id="res-panel"></div>
+<div id="char-overlay">
+  <div id="char-head"><h2 id="char-title">SELECT CHARACTER</h2><div id="char-sub"></div></div>
+  <div id="char-grid"></div>
+  <div id="char-foot"></div>
+</div>
+<div id="char-del-modal">
+  <div id="char-del-box">
+    <h3>DELETE CHARACTER?</h3>
+    <div id="char-del-body"></div>
+    <div class="prow"><button id="char-del-cancel" type="button">Cancel</button><button id="char-del-confirm" type="button">Delete Character</button></div>
+  </div>
+</div>
 <div id="ms-overlay">
-  <div id="ms-top"><h2>MISSIONS</h2><span id="ms-stats"></span><span id="ms-mats" class="matsline"></span><span class="sp"></span><button id="ms-gear" type="button">GEAR</button><button id="ms-set" type="button">SETTINGS</button><button id="ms-back" type="button">BACK</button></div>
+  <div id="ms-top"><h2>MISSIONS</h2><span id="ms-stats"></span><span id="ms-mats" class="matsline"></span><span class="sp"></span><button id="ms-chars" type="button">CHARACTERS</button><button id="ms-gear" type="button">GEAR</button><button id="ms-set" type="button">SETTINGS</button><button id="ms-back" type="button">BACK</button></div>
   <div id="ms-cards"></div>
 </div>
 <div id="fail-overlay"><h1>MISSION FAILED</h1><div class="fi" id="fail-info"></div><div class="prow"><button id="fail-retry" type="button">RETRY STAGE</button><button id="fail-retreat" type="button">RETREAT</button></div></div>
@@ -425,7 +490,8 @@ const TUNING = {
   priceGrowth: 0.12,         // shop prices grow by this fraction of the wave-1 price per wave (v7 had 0.22, which halved late purchasing power; 0.12 keeps >= 3 legendaries per wave of income through wave 12)
   bossHp: 1400, bossShield: 650,   // Chieftain Braskk base HP / shield before power scaling (Patrol - keeps its 25-45 s time-to-kill)
   strikeBossHp: 2600, strikeBossShield: 1300,   // Braskk in the Tarnhide Outpost strike: longer fight, the time comes from phases + Ward beacon gates
-  superBoss: 520,            // Super base damage vs bosses: ~17% of boss HP at wave 1, ~26% wave 4, ~31% wave 8 at point blank (v7 480 was ~28% at wave 8 but low early; v6 was 1500 vs a 2x boss)
+  superBoss: 520,            // Super base damage vs bosses
+  nadeBoss: 0.7,             // v12 CL-1: boss grenade damage multiplier: ~17% of boss HP at wave 1, ~26% wave 4, ~31% wave 8 at point blank (v7 480 was ~28% at wave 8 but low early; v6 was 1500 vs a 2x boss)
   wolfSplitTime: 0.08,       // seconds after launch that Wolfhorn's rocket splits
   // v11 (item 6): Strike difficulty follows the player's Power. Enemy power is snapshotted from Power at each stage start (+ tier / Spotlight offsets); offsets below are on top of that.
   spawnDoor: { minDist: 12, minObj: 12, telegraph: 1.2, emerge: 0.8, hw: 1.35, mouth: 2.0, relax2: 1.5, relax3: 3.5, relax4: 8, counts: { arena: 3, objective: 3, objective2: 3, mini: 4 } },   // v11 spawn doors: >= minDist from player and objective, outside the view; rules relax (hidden -> any -> farthest) only after relaxN seconds of being held
@@ -769,26 +835,200 @@ const hasPerk = (w, k) => !!w && (w.perks.includes(k) || w.exoticPerk === k);
 // =====================================================================
 //  PLAYER + INVENTORY STATE
 // =====================================================================
+// =====================================================================
+//  CLASSES & CHARACTERS (v12 CL-1)
+// =====================================================================
+const MAX_CHARS = 3;
+const CLASS_IDS = ['warlord', 'cairnseer', 'rogue'];
+const CLASSES = {
+  warlord: {
+    id: 'warlord', name: 'Warlord', element: 'solar', elemLabel: 'Cinder', accent: 0xff7a2a, accentCss: '#ff7a2a',
+    role: 'Hold the line. Tough, slow, hits the crowd.',
+    hpMult: 1.20, shieldMult: 1.00, speedMult: 0.97, superGainMult: 1.00,
+    grenade: { id: 'flask', name: 'Cinder Flask', cd: 9, color: 0xff7a2a },
+    super:   { id: 'slam', name: 'Kiln Slam', color: 0xff7a2a },
+    move:    { id: 'charge', name: 'Bulwark Charge', label: 'CHARGE', cd: 10 }
+  },
+  cairnseer: {
+    id: 'cairnseer', name: 'Cairnseer', element: 'arc', elemLabel: 'Volt', accent: 0x66ddff, accentCss: '#66ddff',
+    role: 'Cast from range. Fragile, chains damage.',
+    hpMult: 0.90, shieldMult: 1.15, speedMult: 1.00, superGainMult: 1.15,
+    grenade: { id: 'coil', name: 'Volt Coil', cd: 8, color: 0x66ddff },
+    super:   { id: 'storm', name: 'Stormlash', color: 0x66ddff },
+    move:    { id: 'glide', name: 'Updraft Glide', label: 'GLIDE', cd: 6 }
+  },
+  rogue: {
+    id: 'rogue', name: 'Rogue', element: 'void', elemLabel: 'Gloom', accent: 0x9a6bff, accentCss: '#9a6bff',
+    role: 'Move first. Fast, dodges, picks targets.',
+    hpMult: 0.95, shieldMult: 0.95, speedMult: 1.06, superGainMult: 1.00,
+    grenade: { id: 'hush', name: 'Hush Charge', cd: 8, color: 0x9a6bff },
+    super:   { id: 'volley', name: 'Hushblade Volley', color: 0x9a6bff },
+    move:    { id: 'slip', name: 'Slipstep', label: 'SLIP', cd: 5 }
+  }
+};
+const charId = () => 'c_' + Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-3);
+const emptyEquip = () => ({ kinetic: null, energy: null, power: null, helmet: null, arms: null, chest: null, legs: null, classitem: null });
+const curClass = () => CLASSES[player.cls] || CLASSES.warlord;
+
 const player = {
   velocity: new THREE.Vector3(), grounded: true, sprinting: false,
   health: 100, maxHealth: 100, shield: 50, maxShield: 50, super: 0,
   invulnUntil: 0, dead: false, jumps: 2, level: 1, xp: 0, xpToNext: 100,
   res: 0, rec: 0, mob: 0, speedMult: 1, regenDelay: 4, regenTime: 3.2,
-  lastDamage: -99, power: 100, activeSlot: 'kinetic', armorPerks: {}, ap: {}, exoArmorLv: 1, superUntil: 0
+  lastDamage: -99, power: 100, activeSlot: 'kinetic', armorPerks: {}, ap: {}, exoArmorLv: 1, superUntil: 0,
+  cls: null, veilUntil: 0, chargeDrUntil: 0, slamWindupUntil: 0, stormUntil: 0, classCd: 0, classCdMax: 0
 };
+let characters = [];
+let activeChar = 0;
 let inventory = [];
-let equip = { kinetic: null, energy: null, power: null, helmet: null, arms: null, chest: null, legs: null, classitem: null };
+let equip = emptyEquip();
 let bestWave = 0;
 
 const getItem = id => id ? inventory.find(i => i.id === id) : null;
 const equippedItems = () => Object.values(equip).map(getItem).filter(Boolean);
-const isEquipped = it => equip[it.slot] === it.id;
+const isEquipped = it => !!it && equip[it.slot] === it.id;
 const curWeapon = () => getItem(equip[player.activeSlot]);
-function calcPower() {
-  if (debugPower !== null) return debugPower;
-  const its = equippedItems();
+function calcPowerFor(eqObj) {
+  if (!eqObj) return 100;
+  const its = Object.values(eqObj).map(getItem).filter(Boolean);
   return its.length ? Math.round(its.reduce((s, i) => s + i.power, 0) / its.length) : 100;
 }
+function calcPower() {
+  if (debugPower !== null) return debugPower;
+  return calcPowerFor(equip);
+}
+function syncActiveChar() {
+  const c = characters[activeChar];
+  if (!c) return;
+  c.cls = player.cls;
+  c.level = player.level; c.xp = player.xp; c.xpToNext = player.xpToNext;
+  c.activeSlot = player.activeSlot;
+  c.super = Math.round(clamp(player.super, 0, 100));
+  c.equip = Object.assign(emptyEquip(), equip);
+  if (typeof grenadeCooldown !== 'undefined' && typeof gt !== 'undefined') {
+    c._cd = { grenade: grenadeCooldown, move: player.classCd || 0, moveMax: player.classCdMax || 0, superUntil: player.superUntil || 0, savedAt: gt };
+  }
+}
+function accountPower() {
+  syncActiveChar();
+  if (!characters.length) return calcPower();
+  let best = 100;
+  for (let i = 0; i < characters.length; i++) {
+    const p = (i === activeChar && debugPower !== null) ? debugPower : calcPowerFor(characters[i].equip);
+    if (p > best) best = p;
+  }
+  return best;
+}
+function equippedOwner(itOrId) {
+  const id = typeof itOrId === 'string' ? itOrId : (itOrId && itOrId.id);
+  if (!id) return null;
+  if (!characters.length) {
+    for (const k of Object.keys(equip)) if (equip[k] === id) return { char: null, index: 0 };
+    return null;
+  }
+  for (let i = 0; i < characters.length; i++) {
+    const eqObj = (i === activeChar) ? equip : characters[i].equip;
+    if (!eqObj) continue;
+    for (const k of Object.keys(eqObj)) if (eqObj[k] === id) return { char: characters[i], index: i };
+  }
+  return null;
+}
+const isEquippedOnOther = it => { const o = equippedOwner(it); return !!(o && characters.length && o.index !== activeChar); };
+const isEquippedAny = it => !!equippedOwner(it);
+const charBadgeText = owner => {
+  if (!owner || !owner.char) return 'Equipped';
+  const C = CLASSES[owner.char.cls];
+  return (C ? C.name : 'Unassigned') + ' ' + (owner.index + 1);
+};
+function hydrateActiveChar(idx) {
+  if (!characters.length) return false;
+  activeChar = clamp(idx | 0, 0, characters.length - 1);
+  const c = characters[activeChar];
+  equip = Object.assign(emptyEquip(), c.equip || {});
+  player.cls = c.cls || null;
+  player.level = c.level || 1; player.xp = c.xp || 0; player.xpToNext = c.xpToNext || 100;
+  player.super = clamp(c.super | 0, 0, 100);
+  player.activeSlot = equip[c.activeSlot] ? c.activeSlot : (equip.kinetic ? 'kinetic' : (equip.energy ? 'energy' : (equip.power ? 'power' : 'kinetic')));
+  if (typeof grenadeCooldown !== 'undefined') {
+    const cd = c._cd;
+    grenadeCooldown = cd ? Math.max(0, cd.grenade) : 0;
+    player.classCd = cd ? Math.max(0, cd.move) : 0;
+    player.classCdMax = cd ? (cd.moveMax || 0) : 0;
+    player.superUntil = cd ? (cd.superUntil || 0) : 0;
+  }
+  player.veilUntil = 0; player.chargeDrUntil = 0; player.slamWindupUntil = 0; player.stormUntil = 0;
+  if (typeof resetClassAbilities === 'function') resetClassAbilities(true);
+  recalcStats();
+  player.health = player.maxHealth; player.shield = player.maxShield;
+  if (typeof refreshWeaponModel === 'function') refreshWeaponModel();
+  if (typeof updateClassBtnLabel === 'function') updateClassBtnLabel();
+  return true;
+}
+function autoFillSlotForChar(charIdx, slot) {
+  const c = characters[charIdx]; if (!c) return null;
+  const group = WEAPON_SLOTS.includes(slot) ? WEAPON_SLOTS : ARMOR_SLOTS;
+  let hasExo = false;
+  for (const s of group) { if (s === slot) continue; const x = getItem(c.equip[s]); if (x && x.rarity === 3) { hasExo = true; break; } }
+  let best = null;
+  for (const i of inventory) {
+    if (i.slot !== slot) continue;
+    if (hasExo && i.rarity === 3) continue;
+    if (equippedOwner(i)) continue;
+    if (!best || (typeof cmpItem === 'function' ? cmpItem(i, best) > 0 : (i.power > best.power || (i.power === best.power && i.rarity > best.rarity)))) best = i;
+  }
+  c.equip[slot] = best ? best.id : null;
+  if (WEAPON_SLOTS.includes(slot) && c.activeSlot === slot && !c.equip[slot]) {
+    c.activeSlot = c.equip.kinetic ? 'kinetic' : (c.equip.energy ? 'energy' : (c.equip.power ? 'power' : 'kinetic'));
+  }
+  return best;
+}
+function createCharacter(cls) {
+  if (!CLASS_IDS.includes(cls) || characters.length >= MAX_CHARS) return null;
+  syncActiveChar();
+  const now = Date.now();
+  const c = { id: charId(), cls, created: now, lastPlayed: now, level: 1, xp: 0, xpToNext: 100, activeSlot: 'kinetic', equip: emptyEquip(), super: 0 };
+  characters.push(c);
+  const idx = characters.length - 1;
+  activeChar = idx;
+  equip = emptyEquip();
+  player.cls = cls; player.level = 1; player.xp = 0; player.xpToNext = 100; player.super = 0; player.activeSlot = 'kinetic';
+  if (inventory.length + 7 <= MAX_INV) {
+    const items = [makeWeapon('pistol', 0, 100), makeWeapon('plasma', 0, 100)];
+    for (const s of ARMOR_SLOTS) items.push(makeArmor(s, 0, 100));
+    const seen = {}; for (const x of inventory) seen[x.id] = 1;
+    for (const it of items) { while (seen[it.id]) it.id = uid(); seen[it.id] = 1; inventory.push(it); equip[it.slot] = it.id; }
+    c.equip = Object.assign(emptyEquip(), equip);
+  } else {
+    c.equip = emptyEquip();
+    if (typeof equipBest === 'function') equipBest(true);
+    if (typeof toast === 'function') toast('Vault near cap: equipped available gear (no starter set added)', '#ffd45a');
+  }
+  hydrateActiveChar(idx);
+  c.lastPlayed = Date.now();
+  if (typeof saveGame === 'function') saveGame();
+  return c;
+}
+function deleteCharacter(idx) {
+  if (characters.length <= 1 || idx < 0 || idx >= characters.length) return false;
+  syncActiveChar();
+  const wasActive = idx === activeChar;
+  characters.splice(idx, 1);
+  if (activeChar >= characters.length) activeChar = characters.length - 1;
+  else if (idx < activeChar) activeChar--;
+  if (wasActive) hydrateActiveChar(activeChar);
+  if (typeof saveGame === 'function') saveGame();
+  return true;
+}
+function switchCharacter(idx) {
+  if (idx < 0 || idx >= characters.length) return false;
+  syncActiveChar();
+  if (characters[activeChar]) characters[activeChar].lastPlayed = Date.now();
+  hydrateActiveChar(idx);
+  characters[activeChar].lastPlayed = Date.now();
+  if (typeof saveGame === 'function') saveGame();
+  return true;
+}
+
 function recalcStats() {
   let res = 0, rec = 0, mob = 0; const perks = {}, ap = {}; player.exoArmorLv = 1;
   for (const s of ARMOR_SLOTS) {
@@ -801,9 +1041,15 @@ function recalcStats() {
   const fort = 1 + 0.1 * (ap.fortify || 0);
   player.maxShield = Math.round((50 + (player.level - 1) * 3 + res * 0.4) * fort);
   player.maxHealth = Math.round((100 + (player.level - 1) * 10 + res * 0.25) * fort);
+  player.speedMult = 1 + Math.min(0.28, mob * 0.0022) + Math.min(0.3, 0.06 * (ap.fleet || 0));
+  const C = CLASSES[player.cls];
+  if (C) {
+    player.maxHealth = Math.round(player.maxHealth * C.hpMult);
+    player.maxShield = Math.round(player.maxShield * C.shieldMult);
+    player.speedMult *= C.speedMult;
+  }
   player.shield = Math.min(player.shield, player.maxShield);
   player.health = Math.min(player.health, player.maxHealth);
-  player.speedMult = 1 + Math.min(0.28, mob * 0.0022) + Math.min(0.3, 0.06 * (ap.fleet || 0));
   const qc = Math.min(3, ap.quickcharge || 0);
   player.regenDelay = Math.max(1.4, 4 - rec * 0.012) * (1 - 0.2 * qc);
   player.regenTime = Math.max(1.2, 3.2 - rec * 0.01) * (1 - 0.1 * qc);
@@ -812,10 +1058,10 @@ function recalcStats() {
 }
 function bestNonExotic(slot) {
   let best = null;
-  for (const i of inventory) if (i.slot === slot && i.rarity < 3 && (!best || i.power > best.power)) best = i;
+  for (const i of inventory) if (i.slot === slot && i.rarity < 3 && !isEquippedOnOther(i) && (!best || i.power > best.power)) best = i;
   return best;
 }
-// Equip with the "one exotic weapon, one exotic armor" rule (auto-swaps the other exotic out).
+// Equip with the "one exotic weapon, one exotic armor" rule (auto-swaps the other exotic out) + exclusive character equip (moves item and auto-fills old character's slot).
 function equipItem(it) {
   if (!it) return false;
   if (it.rarity === 3) {
@@ -831,9 +1077,16 @@ function equipItem(it) {
       }
     }
   }
+  const prevOwner = equippedOwner(it);
   equip[it.slot] = it.id;
+  if (characters[activeChar]) characters[activeChar].equip[it.slot] = it.id;
+  if (prevOwner && prevOwner.char && prevOwner.index !== activeChar) {
+    prevOwner.char.equip[it.slot] = null;
+    autoFillSlotForChar(prevOwner.index, it.slot);
+  }
   recalcStats();
   if (it.kind === 'weapon') { if (player.activeSlot === it.slot || !curWeapon()) { player.activeSlot = it.slot; } refreshWeaponModel(); }
+  syncActiveChar();
   saveSoon();
   return true;
 }
@@ -853,7 +1106,7 @@ function toggleLock(it) {
   return it.locked;
 }
 function dismantle(it, quiet) {
-  if (!it || isEquipped(it) || it.locked) return false;   // v8: locked gear is never dismantled (single, bulk or overflow)
+  if (!it || isEquippedAny(it) || it.locked) return false;   // v12: equipped on ANY character or locked gear is never dismantled
   const i = inventory.indexOf(it); if (i < 0) return false;
   inventory.splice(i, 1);
   const v = dismantleValue(it);
@@ -868,7 +1121,7 @@ function addItem(it) {
     // never auto-dismantle equipped or exotic items, or anything at least as good as the new item: lowest-rarity, lowest-power first
     let worst = null;
     for (const i of inventory) {
-      if (isEquipped(i) || i.rarity >= 3 || i.locked) continue;
+      if (isEquippedAny(i) || i.rarity >= 3 || i.locked) continue;
       if (!worst || i.rarity < worst.rarity || (i.rarity === worst.rarity && i.power < worst.power)) worst = i;
     }
     const ok = worst && (worst.rarity < it.rarity || (worst.rarity === it.rarity && worst.power < it.power) || it.rarity >= 3);
@@ -900,8 +1153,8 @@ function starterGear() {
 //  SAVE_VERSION and add a MIGRATIONS[oldVersion] step. Loading never throws and never wipes a save.
 // =====================================================================
 const SAVE_KEY = 'dfps_save';
-const SAVE_VERSION = 7;   // v7 (v11): progress.strikeDry (Strike loot pity counter) + settings.raiseAuto. NOTE: Classes (designed as v7) now take v8.
-const GAME_BUILD = 'v11b';
+const SAVE_VERSION = 8;   // v8 (v12 / CL-1): characters[] + activeChar (Destiny-style character slots + shared inventory)
+const GAME_BUILD = 'v12';
 const LEGACY_SAVE_KEY = 'dungeonfps.save.v2';        // v2-destiny .. v5-nostick wrote {v:2,...} here
 const LEGACY_SETTINGS_KEY = 'dungeonfps.settings.v1'; // v3-controls .. v5-nostick wrote settings here
 const BACKUP_PREFIX = 'dfps_backup_';
@@ -1000,7 +1253,31 @@ const MIGRATIONS = {
     return out;
   },
   // 6 -> 7 (v11): progress.strikeDry (Strike loot pity counter; it used to be lost on reload) starts at 0; settings gain raiseAuto (all rarities on). Items are untouched, so every item id stays stable.
-  6: o => Object.assign({}, o, { saveVersion: 7, progress: Object.assign({}, isObj(o.progress) ? o.progress : {}, { strikeDry: 0 }), settings: isObj(o.settings) ? Object.assign({}, o.settings, { raiseAuto: [true, true, true, true] }) : o.settings })
+  6: o => Object.assign({}, o, { saveVersion: 7, progress: Object.assign({}, isObj(o.progress) ? o.progress : {}, { strikeDry: 0 }), settings: isObj(o.settings) ? Object.assign({}, o.settings, { raiseAuto: [true, true, true, true] }) : o.settings }),
+  // 7 -> 8 (v12 / CL-1): top-level player + equip move into characters[0] with cls: null (forced class pick on first launch); inventory/mats/collection/progress stay shared.
+  7: o => {
+    const out = Object.assign({}, o, { saveVersion: 8 });
+    const pl = isObj(o.player) ? o.player : {};
+    const eq = isObj(o.equip) ? o.equip : {};
+    const meta = isObj(o.meta) ? o.meta : {};
+    const now = Date.now();
+    out.characters = [{
+      id: charId(),
+      cls: null,
+      created: num(meta.created, now),
+      lastPlayed: num(meta.updated, now),
+      level: Math.round(num(pl.level, 1, 1, 99)),
+      xp: Math.max(0, num(pl.xp, 0)),
+      xpToNext: Math.max(100, num(pl.xpToNext, 100)),
+      activeSlot: WEAPON_SLOTS.includes(pl.activeSlot) ? pl.activeSlot : 'kinetic',
+      equip: Object.assign(emptyEquip(), eq),
+      super: 0
+    }];
+    out.activeChar = 0;
+    delete out.player;
+    delete out.equip;
+    return out;
+  }
 };
 function defaultProgressExtra() { return { strikeDry: 0, strikes: { fallen_outpost: { clears: 0, bestTimeSec: 0, bestTier: 0 } }, lastMode: 'patrol', lastDailyClear: -1, patrolToastShown: false, active: null }; }
 // sanitise the strike part of save.progress (unknown ids / out-of-range numbers are clamped or dropped; never throws, never wipes the rest of the save)
@@ -1102,9 +1379,9 @@ function normalizeStock(stock, invSeen, w) {
   return out;
 }
 // Turn any version-SAVE_VERSION object into a complete, valid save (defaults for anything missing/unknown).
-const SAVE_KNOWN = { saveVersion: 1, player: 1, progress: 1, inventory: 1, equip: 1, mats: 1, inter: 1, settings: 1, collection: 1, unknownItems: 1, meta: 1, extra: 1, _from: 1 };
+const SAVE_KNOWN = { saveVersion: 1, characters: 1, activeChar: 1, player: 1, progress: 1, inventory: 1, equip: 1, mats: 1, inter: 1, settings: 1, collection: 1, unknownItems: 1, meta: 1, extra: 1, _from: 1 };
 function sanitizeSave(o) {
-  const pl = isObj(o.player) ? o.player : {}, pr = isObj(o.progress) ? o.progress : {};
+  const pr = isObj(o.progress) ? o.progress : {};
   const seen = {}, inv = [], unknown = Array.isArray(o.unknownItems) ? o.unknownItems.slice(0, 200) : [];
   for (const raw of (Array.isArray(o.inventory) ? o.inventory : []).slice(0, 400)) {
     const it = normalizeItem(raw, seen);
@@ -1112,8 +1389,37 @@ function sanitizeSave(o) {
     if (it.unknown) { if (isObj(raw)) unknown.push(raw); continue; }
     inv.push(it);
   }
-  const eq = {}; const ids = {}; for (const it of inv) ids[it.id] = it;
-  for (const k of WEAPON_SLOTS.concat(ARMOR_SLOTS)) { const cand = isObj(o.equip) ? o.equip[k] : null; eq[k] = (typeof cand === 'string' && ids[cand] && ids[cand].slot === k) ? cand : null; }
+  const ids = {}; for (const it of inv) ids[it.id] = it;
+  // v8: sanitize characters[] (max 3), unique ids, exclusive equip (lower-index character wins; later duplicate cleared without auto-fill)
+  const rawChars = Array.isArray(o.characters) ? o.characters.slice(0, MAX_CHARS) : [];
+  const seenCid = {}, claimed = {}, chars = [];
+  const now = Date.now();
+  for (const rc of rawChars) {
+    if (!isObj(rc)) continue;
+    let cid = (typeof rc.id === 'string' && rc.id.length && rc.id.length < 40) ? rc.id : charId();
+    while (seenCid[cid]) cid = charId();
+    seenCid[cid] = 1;
+    const eq = emptyEquip();
+    for (const k of WEAPON_SLOTS.concat(ARMOR_SLOTS)) {
+      const cand = isObj(rc.equip) ? rc.equip[k] : null;
+      if (typeof cand === 'string' && ids[cand] && ids[cand].slot === k && !claimed[cand]) { eq[k] = cand; claimed[cand] = 1; }
+      else eq[k] = null;
+    }
+    const aslot = (WEAPON_SLOTS.includes(rc.activeSlot) && eq[rc.activeSlot]) ? rc.activeSlot : (eq.kinetic ? 'kinetic' : (eq.energy ? 'energy' : (eq.power ? 'power' : 'kinetic')));
+    chars.push({
+      id: cid,
+      cls: CLASS_IDS.includes(rc.cls) ? rc.cls : null,
+      created: num(rc.created, now),
+      lastPlayed: num(rc.lastPlayed, now),
+      level: Math.round(num(rc.level, 1, 1, 99)),
+      xp: Math.max(0, num(rc.xp, 0)),
+      xpToNext: Math.max(100, num(rc.xpToNext, 100)),
+      activeSlot: aslot,
+      equip: eq,
+      super: Math.round(num(rc.super, 0, 0, 100))
+    });
+  }
+  const ac = chars.length ? clamp(Math.round(num(o.activeChar, 0)), 0, chars.length - 1) : 0;
   const m = isObj(o.mats) ? o.mats : null;
   const mats = m ? { glimmer: Math.round(num(m.glimmer, 0, 0, 1e12)), shards: Math.round(num(m.shards, 0, 0, 1e9)), ciphers: Math.round(num(m.ciphers, 0, 0, 1e6)) } : { glimmer: 150, shards: 2, ciphers: 0 };
   let inter = null;
@@ -1125,10 +1431,10 @@ function sanitizeSave(o) {
   const meta = isObj(o.meta) ? o.meta : {};
   return {
     saveVersion: SAVE_VERSION,
-    player: { level: Math.round(num(pl.level, 1, 1, 99)), xp: Math.max(0, num(pl.xp, 0)), xpToNext: Math.max(100, num(pl.xpToNext, 100)), activeSlot: WEAPON_SLOTS.includes(pl.activeSlot) ? pl.activeSlot : 'kinetic' },
+    characters: chars, activeChar: ac,
     progress: Object.assign({ wave: Math.round(num(pr.wave, 1, 1, 999)), bestWave: Math.round(num(pr.bestWave, 0, 0, 999)) }, sanitizeProgressExtra(pr)),
-    inventory: inv, equip: eq, mats, inter, settings: cleanSettings(o.settings), collection: col, unknownItems: unknown, extra,
-    meta: { created: num(meta.created, Date.now()), updated: Date.now(), build: GAME_BUILD, migratedFrom: meta.migratedFrom, from: o._from }
+    inventory: inv, mats, inter, settings: cleanSettings(o.settings), collection: col, unknownItems: unknown, extra,
+    meta: { created: num(meta.created, now), updated: now, build: GAME_BUILD, migratedFrom: meta.migratedFrom, from: o._from }
   };
 }
 // Parse + migrate + sanitise raw text. Returns {save} or {error}.
@@ -1186,40 +1492,57 @@ function loadGame() {
   const s = bootLoad().save;
   if (!s) return false;
   inventory = s.inventory;
-  equip = {}; for (const k of WEAPON_SLOTS.concat(ARMOR_SLOTS)) equip[k] = s.equip[k] || null;
-  for (const k of ['kinetic', 'energy']) if (!equip[k]) { const b = bestNonExotic(k); if (b) equip[k] = b.id; }
-  for (const k of ARMOR_SLOTS) if (!equip[k]) { let b = null; for (const i of inventory) if (i.slot === k && i.rarity < 3 && (!b || i.power > b.power)) b = i; if (b) equip[k] = b.id; }
-  // enforce the one-exotic-weapon / one-exotic-armor rule on whatever was loaded
-  for (const group of [WEAPON_SLOTS, ARMOR_SLOTS]) {
-    let seenExo = false;
-    for (const k of group) { const it = getItem(equip[k]); if (it && it.rarity === 3) { if (seenExo) { const r = bestNonExotic(k); equip[k] = r ? r.id : null; } else seenExo = true; } }
-  }
-  if (!equip.kinetic && !equip.energy) {
-    // a save with progress but no usable kinetic/energy weapon: back the raw save up, keep progress, hand out a starter weapon
-    const raw = lsGet(SAVE_KEY); if (raw) backupRaw(raw, 'noweapon');
-    const k = makeWeapon('pistol', 0, 100), e = makeWeapon('plasma', 0, 100);
-    inventory.push(k, e); equip.kinetic = k.id; equip.energy = e.id;
-    for (const sl of ARMOR_SLOTS) if (!equip[sl]) { const a = makeArmor(sl, 0, 100); inventory.push(a); equip[sl] = a.id; }
-    saveNotes.push('Your save had no usable weapon, so you were given a starter loadout. Progress was kept (backup saved).');
+  characters = s.characters || [];
+  activeChar = characters.length ? clamp(s.activeChar | 0, 0, characters.length - 1) : 0;
+  // enforce one-exotic-weapon / one-exotic-armor per character on load
+  for (let ci = 0; ci < characters.length; ci++) {
+    const ce = characters[ci].equip;
+    for (const group of [WEAPON_SLOTS, ARMOR_SLOTS]) {
+      let seenExo = false;
+      for (const k of group) {
+        const it = getItem(ce[k]);
+        if (it && it.rarity === 3) {
+          if (seenExo) { ce[k] = null; autoFillSlotForChar(ci, k); }
+          else seenExo = true;
+        }
+      }
+    }
   }
   collection = Object.assign({}, s.collection);
-  player.level = s.player.level; player.xp = s.player.xp; player.xpToNext = s.player.xpToNext;
   savedWave = s.progress.wave; bestWave = s.progress.bestWave;
   prog = sanitizeProgressExtra(s.progress);
-  player.activeSlot = equip[s.player.activeSlot] ? s.player.activeSlot : (equip.kinetic ? 'kinetic' : 'energy');
   if (s.mats) { mats.glimmer = s.mats.glimmer; mats.shards = s.mats.shards; mats.ciphers = s.mats.ciphers | 0; }
   savedInter = s.inter; loadedExtra = s.extra; loadedUnknown = s.unknownItems; loadedMeta = s.meta;
+  if (characters.length) {
+    hydrateActiveChar(activeChar);
+    if (!equip.kinetic && !equip.energy && !equip.power) {
+      const raw = lsGet(SAVE_KEY); if (raw) backupRaw(raw, 'noweapon');
+      const k = makeWeapon('pistol', 0, 100), e = makeWeapon('plasma', 0, 100);
+      inventory.push(k, e); equip.kinetic = k.id; equip.energy = e.id;
+      for (const sl of ARMOR_SLOTS) if (!equip[sl]) { const a = makeArmor(sl, 0, 100); inventory.push(a); equip[sl] = a.id; }
+      player.activeSlot = 'kinetic'; syncActiveChar();
+      saveNotes.push('Your save had no usable weapon, so you were given a starter loadout. Progress was kept (backup saved).');
+    }
+  } else {
+    equip = emptyEquip();
+  }
   return true;
 }
 
 // ---- writing
 function buildSave() {
+  syncActiveChar();
   const interSnap = (typeof interSnapshot === 'function') ? interSnapshot() : null;
+  const cleanChars = characters.map(c => ({
+    id: c.id, cls: c.cls || null, created: c.created, lastPlayed: c.lastPlayed,
+    level: c.level, xp: c.xp, xpToNext: c.xpToNext, activeSlot: c.activeSlot,
+    equip: Object.assign(emptyEquip(), c.equip), super: Math.round(clamp(c.super || 0, 0, 100))
+  }));
   return {
     saveVersion: SAVE_VERSION,
-    player: { level: player.level, xp: player.xp, xpToNext: player.xpToNext, activeSlot: player.activeSlot },
+    characters: cleanChars, activeChar: cleanChars.length ? clamp(activeChar, 0, cleanChars.length - 1) : 0,
     progress: Object.assign({ wave: (typeof wave === 'number' ? wave : 1), bestWave }, prog),
-    inventory, equip, mats: { glimmer: mats.glimmer, shards: mats.shards, ciphers: mats.ciphers | 0 }, inter: interSnap,
+    inventory, mats: { glimmer: mats.glimmer, shards: mats.shards, ciphers: mats.ciphers | 0 }, inter: interSnap,
     settings: (typeof settings !== 'undefined') ? settings : DEFAULT_SETTINGS,
     collection, unknownItems: loadedUnknown, extra: loadedExtra,
     meta: { created: (loadedMeta && loadedMeta.created) || Date.now(), updated: Date.now(), build: GAME_BUILD, migratedFrom: loadedMeta && loadedMeta.migratedFrom }
@@ -1265,7 +1588,10 @@ function makeExportCode() {
 }
 function describeSave(s) {
   const exo = Object.keys(s.collection).length;
-  return 'Level ' + s.player.level + ', wave ' + s.progress.wave + ' (best ' + s.progress.bestWave + '), ' + s.inventory.length + ' items, ' + exo + ' exotic' + (exo === 1 ? '' : 's') + ' found, ' + fmtN(s.mats.glimmer) + ' ' + NAMES.brass + ' / ' + fmtN(s.mats.shards) + ' ' + NAMES.cores + '.';
+  const nc = Array.isArray(s.characters) ? s.characters.length : 0;
+  const ac = nc ? s.characters[clamp(s.activeChar | 0, 0, nc - 1)] : null;
+  const lv = ac ? ac.level : (s.player ? s.player.level : 1);
+  return nc + ' character' + (nc === 1 ? '' : 's') + ' (Lv ' + lv + '), wave ' + s.progress.wave + ' (best ' + s.progress.bestWave + '), ' + s.inventory.length + ' items, ' + exo + ' exotic' + (exo === 1 ? '' : 's') + ' found, ' + fmtN(s.mats.glimmer) + ' ' + NAMES.brass + ' / ' + fmtN(s.mats.shards) + ' ' + NAMES.cores + '.';
 }
 // Validate pasted text (export code, wrapped JSON, or a raw save JSON). Returns {ok, save, summary, warn} or {ok:false, error}.
 function parseImportText(text) {
@@ -1547,7 +1873,7 @@ function setItemPower(it, p) {
 }
 // highest power the player has: best item in the inventory, the current zone power, or the equipped average
 const highestPower = () => { let m = Math.max(player.power, zonePower()); for (const i of inventory) if (i.power > m) m = i.power; return m; };
-const infuseTarget = () => Math.min(POWER_CAP, player.power);   // v8: an exotic is Reburnished to the player's CURRENT power (never past POWER_CAP), so it can't shortcut the climb
+const infuseTarget = () => Math.min(POWER_CAP, accountPower());   // v8: an exotic is Reburnished to the player's CURRENT power (never past POWER_CAP), so it can't shortcut the climb
 // v11 UL-1 RAISE (every rarity): Brass 25 + 8*gap^0.75, Kiln Cores 1 + sqrt(gap)/10 (max 25), times TUNING.raise.mult[rarity]. Exotics (x1.0) keep the exact v10 Reburnish price.
 // There are NO per-rarity ceilings: every item may be raised to the player's current power.
 const raiseTarget = () => infuseTarget();   // no ceilings: every rarity raises to the player's current power
@@ -1599,7 +1925,7 @@ function cmpItem(a, b) {   // positive when a is better (power, rarity, Hallmark
 }
 function bestForSlot(slot, exotic) {
   let best = null;
-  for (const i of inventory) if (i.slot === slot && (i.rarity === 3) === exotic && (!best || cmpItem(i, best) > 0)) best = i;
+  for (const i of inventory) if (i.slot === slot && (i.rarity === 3) === exotic && !isEquippedOnOther(i) && (!best || cmpItem(i, best) > 0)) best = i;
   return best;
 }
 const lockedEquipped = s => { const c = getItem(equip[s]); return c && c.locked ? c : null; };
@@ -1628,7 +1954,7 @@ function planBest(group) {
   }
   return bestPlan;
 }
-function equipBest() {
+function equipBest(quiet) {
   const before = {}, powerBefore = player.power;
   for (const k of Object.keys(equip)) before[k] = equip[k];
   const changes = [];
@@ -1639,13 +1965,13 @@ function equipBest() {
   if (changes.length) {
     recalcStats();
     if (!curWeapon()) player.activeSlot = equip.kinetic ? 'kinetic' : (equip.energy ? 'energy' : 'power');
-    refreshWeaponModel(); saveSoon();
+    syncActiveChar(); refreshWeaponModel(); saveSoon();
   }
   const skipped = Object.keys(equip).filter(s => lockedEquipped(s));   // slots left alone because the equipped item is locked
   const lockNote = skipped.length ? ' \u2022 Skipped (locked): ' + skipped.map(s => SLOT_LABEL[s]).join(', ') : '';
   const res = { changes, powerBefore, powerAfter: player.power, skipped };
-  if (!changes.length) toast('Already wearing your best gear.' + lockNote, '#9ab');
-  else {
+  if (!quiet && !changes.length) toast('Already wearing your best gear.' + lockNote, '#9ab');
+  else if (!quiet) {
     const hmc = player.hm || {}, hmTxt = Object.keys(hmc).map(a => ' \u2022 ' + THEMES[a].name + ' ' + Math.min(3, hmc[a]) + '/3').join('');
     const parts = changes.slice(0, 3).map(c => SLOT_LABEL[c.slot] + ': ' + c.to.name + ' (' + fmtN(c.to.power) + ')');
     toast('Equip Best: ' + changes.length + ' change' + (changes.length > 1 ? 's' : '') + ' \u2022 ' + parts.join(', ') + (changes.length > 3 ? ' +' + (changes.length - 3) + ' more' : '') + ' \u2022 Power ' + fmtN(powerBefore) + ' \u2192 ' + fmtN(player.power) + hmTxt + lockNote, '#7fe39a');
@@ -2065,6 +2391,36 @@ function setArenaForWave(n) {
   return !first;
 }
 buildArena(0);
+function hexRGB(h) { return [(h >> 16 & 255) / 255, (h >> 8 & 255) / 255, (h & 255) / 255]; }
+class BoxBatch {
+  constructor() { this.p = []; this.n = []; this.c = []; this.i = []; this.v = 0; }
+  face(a, b, c, d, nrm, rgb, sa, sb) {   // a,b = one edge (shade sa at a/d? -> sa for the 'low' pair a,d ; sb for 'high' pair b,c)
+    const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
+    const cx = uy * vz - uz * vy, cy = uz * vx - ux * vz, cz = ux * vy - uy * vx;
+    const flip = (cx * nrm[0] + cy * nrm[1] + cz * nrm[2]) < 0;
+    const vs = [a, b, c, d], sh = [sa, sb, sb, sa];
+    for (let k = 0; k < 4; k++) { this.p.push(vs[k][0], vs[k][1], vs[k][2]); this.n.push(nrm[0], nrm[1], nrm[2]); this.c.push(rgb[0] * sh[k], rgb[1] * sh[k], rgb[2] * sh[k]); }
+    const o = this.v; if (!flip) this.i.push(o, o + 1, o + 2, o, o + 2, o + 3); else this.i.push(o, o + 2, o + 1, o, o + 3, o + 2);
+    this.v += 4;
+  }
+  box(x0, y0, z0, x1, y1, z1, hex, v, flat) {   // 5 faces (no bottom); v = brightness multiplier; flat = no vertical gradient
+    const rgb = hexRGB(hex), m = v === undefined ? 1 : v, lo = flat ? 1 : 0.7;
+    this.face([x0, y1, z0], [x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [0, 1, 0], rgb, m, m);
+    this.face([x0, y0, z1], [x0, y1, z1], [x1, y1, z1], [x1, y0, z1], [0, 0, 1], rgb, 0.9 * m * lo, 0.9 * m);
+    this.face([x1, y0, z0], [x1, y1, z0], [x0, y1, z0], [x0, y0, z0], [0, 0, -1], rgb, 0.9 * m * lo, 0.9 * m);
+    this.face([x1, y0, z1], [x1, y1, z1], [x1, y1, z0], [x1, y0, z0], [1, 0, 0], rgb, 0.78 * m * lo, 0.78 * m);
+    this.face([x0, y0, z0], [x0, y1, z0], [x0, y1, z1], [x0, y0, z1], [-1, 0, 0], rgb, 0.78 * m * lo, 0.78 * m);
+  }
+  quad(x0, z0, x1, z1, y, hex, v) { const rgb = hexRGB(hex), m = v === undefined ? 1 : v; this.face([x0, y, z0], [x0, y, z1], [x1, y, z1], [x1, y, z0], [0, 1, 0], rgb, m, m); }
+  geo() {
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(this.p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(this.n, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(this.c, 3));
+    g.setIndex(this.v > 65000 ? new THREE.Uint32BufferAttribute(this.i, 1) : new THREE.Uint16BufferAttribute(this.i, 1));
+    g.computeBoundingSphere(); g.computeBoundingBox(); return g;
+  }
+  get empty() { return this.v === 0; }
+}
+
 
 // =====================================================================
 //  FX + PROJECTILES
@@ -2147,7 +2503,16 @@ function updateProjectiles(dt) {
   for (let i = projs.length - 1; i >= 0; i--) {
     const p = projs[i]; if (!p) continue;   // the array can be emptied mid-loop (player respawn clears enemy bolts)
     const m = p.m;
-    if (p.team === 'p' && (p.split || p.homing)) exoProjTick(p, dt);
+    if (p.team === 'p' && p.kind === 'blade') {
+      let tgt = p.target && !p.target.userData.dead ? p.target : null;
+      if (!tgt) tgt = pickVolleyTarget(m.position.x, m.position.z, 18);
+      p.target = tgt;
+      if (tgt) {
+        const tx = tgt.position.x - m.position.x, ty = (tgt.position.y + tgt.userData.def.h * 0.55) - m.position.y, tz = tgt.position.z - m.position.z;
+        const d = Math.hypot(tx, ty, tz) || 1;
+        p.vx = tx / d * 40; p.vy = ty / d * 40; p.vz = tz / d * 40; p.speed = 40;
+      }
+    } else if (p.team === 'p' && (p.split || p.homing)) exoProjTick(p, dt);
     const n = Math.max(1, Math.ceil(p.speed * dt / 0.35)), sd = dt / n;
     let dead = false;
     for (let s = 0; s < n && !dead; s++) {
@@ -2168,6 +2533,17 @@ function updateProjectiles(dt) {
         }
       } else if (p.team === 'c') {      // v11b: Crosstalk friendly-fire bolt (hits minors only, never the player)
         if (crossBoltHit(p, px, py, pz)) { dead = true; break; }
+      } else if (p.kind === 'blade') {
+        for (const e of enemies) {
+          const u = e.userData; if (u.dead || gt < u.spawnUntil) continue;
+          const dx = px - e.position.x, dz = pz - e.position.z, rr = u.r + 0.55;
+          if (dx * dx + dz * dz < rr * rr && py < u.def.h + 0.5) {
+            const dealt = dealDamage(e, p.dmg * SUPER_BASE[u.tier], { element: 'void', noSuper: true, ability: true, superHit: true });
+            if (dealt > 0) showDamageNumber(new THREE.Vector3(e.position.x, e.position.y + u.def.h, e.position.z), dealt, true, '#9a6bff');
+            fx('burst', px, py, pz, 0x9a6bff, 0.9, 0.25, 0.6);
+            dead = true; break;
+          }
+        }
       } else if (p.kind === 'rocket' || (p.kind === 'gl' && !p.cluster)) {
         for (const e of enemies) {
           const u = e.userData;
@@ -2189,25 +2565,91 @@ function projExplode(p) {
     explodeAt(x, y, z, p.splash, p.dmg, { element: w ? w.element : 'solar', weapon: w, rocket: p.kind === 'rocket', direct: p.direct, color: p.kind === 'gl' ? (p.color || 0xb8e86a) : (w && w.rarity === 3 ? p.color : 0xff8833) });
     if (w && w.rarity === 3) exoProjExplode(p, x, y, z);
   } else if (p.kind === 'grenade') {
-    explodeAt(x, y, z, p.radius || 6, p.dmg, { element: 'void', color: 0xb066ff, noPerk: true, ability: true, minF: 0.7, src: 'grenade' });
+    const gk = p.gkind || 'hush', r0 = p.radius || 6, B = p.dmg;
+    if (gk === 'flask') {
+      explodeAt(x, y, z, r0, B * 0.60, { element: 'solar', color: 0xff7a2a, noPerk: true, ability: true, minF: 0.7, src: 'grenade', bossMult: TUNING.nadeBoss });
+      spawnGrenadeZone({ kind: 'flask', x, y: groundAt(x, z) + 0.08, z, r: r0 * 0.70, dmg: B * 0.10, nextAt: gt + 0.5, until: gt + 4.05, left: 8, color: 0xff7a2a });
+    } else if (gk === 'coil') {
+      explodeAt(x, y, z, r0 * 1.1, B * 0.35, { element: 'arc', color: 0x66ddff, noPerk: true, ability: true, minF: 0.7, src: 'grenade', bossMult: TUNING.nadeBoss });
+      spawnGrenadeZone({ kind: 'coil', x, y: Math.max(y, groundAt(x, z) + 0.2), z, r: r0 * 1.1, dmg: B * 0.25, nextAt: gt + 0.6, until: gt + 2.0, left: 3, color: 0x66ddff });
+    } else {
+      const hits = explodeAt(x, y, z, r0 * 0.85, B * 0.85, { element: 'void', color: 0x9a6bff, noPerk: true, ability: true, minF: 0.7, src: 'grenade', bossMult: TUNING.nadeBoss });
+      for (const e of hits) { const u = e.userData; if (!u.dead) u.hushUntil = Math.max(u.hushUntil || 0, gt + 4.0); }
+    }
+  }
+}
+const grenadeZones = [];
+function spawnGrenadeZone(z) {
+  if (z.kind === 'flask') {
+    for (let i = grenadeZones.length - 1; i >= 0; i--) {
+      const o = grenadeZones[i];
+      if (o.kind === 'flask' && Math.hypot(o.x - z.x, o.z - z.z) < (o.r + z.r) * 0.6) {
+        if (o.mesh) scene.remove(o.mesh);
+        grenadeZones.splice(i, 1);
+      }
+    }
+  }
+  const mesh = new THREE.Mesh(
+    new THREE.RingGeometry(Math.max(0.2, z.r * 0.72), z.r, 20),
+    new THREE.MeshBasicMaterial({ color: z.color, transparent: true, opacity: 0.45, side: THREE.DoubleSide, depthWrite: false })
+  );
+  mesh.rotation.x = -Math.PI / 2; mesh.position.set(z.x, z.y, z.z); mesh.raycast = noopRaycast;
+  scene.add(mesh); z.mesh = mesh;
+  grenadeZones.push(z);
+}
+function clearGrenadeZones() {
+  for (const z of grenadeZones) if (z.mesh) scene.remove(z.mesh);
+  grenadeZones.length = 0;
+}
+function updateGrenadeZones(dt) {
+  for (let i = grenadeZones.length - 1; i >= 0; i--) {
+    const z = grenadeZones[i];
+    if (z.mesh) z.mesh.material.opacity = 0.25 + 0.2 * Math.abs(Math.sin(gt * 6));
+    while (z.left > 0 && gt >= z.nextAt) {
+      z.left--;
+      if (z.kind === 'flask') {
+        z.nextAt += 0.5;
+        fx('ring', z.x, z.y + 0.05, z.z, 0xff7a2a, z.r, 0.25, 0.45);
+        for (const e of enemies.slice()) {
+          const u = e.userData; if (u.dead || gt < u.spawnUntil) continue;
+          if (Math.hypot(e.position.x - z.x, e.position.z - z.z) < z.r + u.r && (u.flaskTickAt || 0) <= gt - 0.45) {
+            u.flaskTickAt = gt;
+            let dm = z.dmg; if (u.tier === 'boss') dm *= TUNING.nadeBoss;
+            const dealt = dealDamage(e, dm, { element: 'solar', noPerk: true, ability: true, src: 'grenade' });
+            if (dealt > 0) showDamageNumber(new THREE.Vector3(e.position.x, e.position.y + u.def.h, e.position.z), dealt, false, '#ff7a2a');
+          }
+        }
+      } else if (z.kind === 'coil') {
+        z.nextAt += 0.6;
+        explodeAt(z.x, z.y, z.z, z.r, z.dmg, { element: 'arc', color: 0x66ddff, noPerk: true, ability: true, minF: 0.7, src: 'grenade', bossMult: TUNING.nadeBoss });
+      }
+    }
+    if (z.left <= 0 || gt >= z.until) {
+      if (z.mesh) scene.remove(z.mesh);
+      grenadeZones.splice(i, 1);
+    }
   }
 }
 function explodeAt(x, y, z, radius, dmg, o = {}) {
   fx('burst', x, y, z, o.color || 0xffaa44, radius * 0.8, 0.35, 0.55);
   fx('ring', x, 0.1, z, o.color || 0xffaa44, radius, 0.45, 0.8);
   sweep(160, 40, 0.35, 'sawtooth', 0.12);
+  const hitList = [];
   for (const e of enemies.slice()) {
     const u = e.userData; if (u.dead) continue;
     const dx = e.position.x - x, dz = e.position.z - z, dy = (e.position.y + u.def.h * 0.5) - y;
     const d = Math.hypot(dx, dz, dy * 0.6);
     if (d < radius + u.r) {
+      hitList.push(e);
       const f = 1 - (1 - (o.minF || 0.5)) * Math.min(1, d / radius);
       let dm = dmg * f;
+      if (o.bossMult && u.tier === 'boss') dm *= o.bossMult;
       if (o.rocket && o.weapon && hasPerk(o.weapon, 'mastmark')) dm = mastmarkApply(e, dm, o.direct === e);   // v11b: Relay Yard Mastmark
       const dealt = dealDamage(e, dm, { element: o.element, weapon: o.noPerk ? null : o.weapon, bonusWeapon: o.weapon, explosive: true, ability: o.ability, src: o.src, depth: o.depth });
       if (dealt > 0) showDamageNumber(new THREE.Vector3(e.position.x, e.position.y + u.def.h, e.position.z), dealt, false, hex(ELEMENTS[o.element || 'kinetic'].color));
     }
   }
+  return hitList;
 }
 
 // =====================================================================
@@ -2494,7 +2936,8 @@ function killEnemy(e, o = {}) {
   saveSoon();
 }
 function addSuper(amount) {
-  player.super = Math.min(100, player.super + amount);
+  const mult = (CLASSES[player.cls] ? CLASSES[player.cls].superGainMult : 1);
+  player.super = Math.min(100, player.super + amount * mult);
   if (player.super >= 100 && !addSuper.shown) { addSuper.shown = true; setStatus('SUPER CHARGED', 2000); playTone(200, 0.2, 'sine', 0.08); }
   if (player.super < 100) addSuper.shown = false;
 }
@@ -2710,6 +3153,15 @@ function updateEnemy(e, dt) {
   if (u.type === 'boss') bossTick(e);
   if (u.idle) { if ((u.los && dist < 15) || dist < 6) u.idle = false; else { e.lookAt(px, e.position.y, pz); return; } }   // v10: sentries stand until they notice you or are hit
   if (u.confusedUntil && gt >= u.confusedUntil) crossEnd(e);     // v11b: Crosstalk Confuse ran out (starts the 3 s re-confuse lockout)
+  // v12 CL-1: Hush Charge debuff — attack cooldowns tick at 0.6x (bosses 0.8x); Fusebug & Braskk charges exempt
+  if (u.hushUntil && gt < u.hushUntil) {
+    const slow = dt * 0.4 * (u.tier === 'boss' ? 0.5 : 1);
+    if (u.nextShot > gt) u.nextShot += slow;
+    if (u.meleeAt > gt) u.meleeAt += slow;
+    if (u.cool > gt) u.cool += slow;
+    if (u.blinkAt > gt) u.blinkAt += slow;
+    if (u.stateUntil > gt && u.type === 'vandal') u.stateUntil += slow;
+  }
   if (u.staggerUntil > gt) { u.vx = u.vz = 0; u.cvx *= 0.8; u.cvz *= 0.8; e.lookAt(px, e.position.y, pz); return; }   // v10: shield-break stagger (mini-boss)
   if (u.act) {
     const k = (gt - u.act.start) / u.act.dur;
@@ -2726,7 +3178,9 @@ function updateEnemy(e, dt) {
   if (u.zoneGoal && !u.act && !u.burst) {       // strike capture stages: reinforcements head for the zone until they can see the player
     if (u.los || gt > u.zoneGoalUntil) u.zoneGoal = null; else pathMove(e, u.zoneGoal.x, u.zoneGoal.z, def.speed);
   }
+  const veiledTarget = tp && tp.state && gt >= (tp.state.veilStart || 0) && gt < (tp.state.veilUntil || 0) && u.tier !== 'boss' && dist > 7;
   if (u.confusedUntil) crossAI(e, dt);                                  // v11b: confused minors fight each other and never target the player
+  else if (veiledTarget) { u.vx = 0; u.vz = 0; u.los = false; }         // v12 CL-1: Rogue Veil — non-boss enemies > 7m forget the veiled player
   else if (!u.act && !u.burst && !u.zoneGoal) AI[u.type](e, dt, dist, dx, dz);
   // smooth velocity, then move
   if (u.chillUntil > gt) { u.vx *= 0.6; u.vz *= 0.6; }   // Cold Snap
@@ -2737,7 +3191,8 @@ function updateEnemy(e, dt) {
   // flash on hit
   if (u.flashUntil > gt) { if (!u.flashing) { u.flashing = true; for (const m of u.mats) m.emissive.setHex(0x666666); } }
   else if (u.flashing) { u.flashing = false; u.curTint = -1; }
-  if (!u.flashing && u.curTint !== (u.tintHex || 0)) { u.curTint = u.tintHex || 0; for (const m of u.mats) m.emissive.setHex(u.curTint); }   // burn / poison / chill tint
+  const hushTint = (u.hushUntil && gt < u.hushUntil && !u.tintHex) ? 0x6b3fa0 : (u.tintHex || 0);
+  if (!u.flashing && u.curTint !== hushTint) { u.curTint = hushTint; for (const m of u.mats) m.emissive.setHex(u.curTint); }   // burn / poison / chill / hush tint
   if (u.bubble && u.shield > 0) u.bubble.material.opacity = 0.18 + 0.08 * Math.sin(gt * 4 + e.id);
   // anti-stuck
   if (gt >= u.stuckAt) {
@@ -3262,7 +3717,8 @@ function damagePlayer(dmg, tier) {
   if (player.armorPerks.stoic) dmg *= 1 - AEV('stoic', 'res');
   dmg *= armorDamageTaken(tier);
   if (!(dmg > 0)) return;       // NaN/negative guard
-  if (gt < player.superUntil + (player.armorPerks.harmony && ACAT() ? 0.8 : 0)) dmg *= 0.4;     // brief damage resistance while a Super is active
+  if (gt < player.superUntil + (player.armorPerks.harmony && ACAT() ? 0.8 : 0)) dmg *= 0.4;     // 60% damage reduction during Super
+  else if (gt < (player.chargeDrUntil || 0)) dmg *= 0.7;                                       // v12 CL-1: Warlord Bulwark Charge 30% DR
   player.lastDamage = gt; if (typeof gpRumble === 'function') gpRumble(Math.min(1, 0.3 + dmg / 80), Math.min(1, 0.4 + dmg / 60), 140);
   if (player.shield > 0) {
     player.shield -= dmg;
@@ -3463,64 +3919,256 @@ const abilityS = () => hpScaleFor(zonePower());      // mirrors enemy health sca
 const abilityG = () => 1 + softPow(player.power - 100, 0.002, 600) ;
 const grenadeDamage = () => 260 * abilityS() * abilityG() * (1 + 0.2 * Math.min(3, player.ap.grenadier || 0));
 const grenadeRadius = () => 6 * (1 + Math.min(0.25, player.mob * 0.003)) * (1 + 0.08 * Math.min(3, player.ap.grenadier || 0));
-const grenadeCooldownTime = () => GRENADE_COOLDOWN * (player.armorPerks.astro ? AEV('astro', 'cd') : 1) * (1 - Math.min(0.35, player.rec * 0.005));
+const grenadeCooldownTime = () => curClass().grenade.cd * (player.armorPerks.astro ? AEV('astro', 'cd') : 1) * (1 - Math.min(0.35, player.rec * 0.005));
+const classMoveCdTime = () => curClass().move.cd * (1 - Math.min(0.30, player.mob * 0.004));
 const SUPER_BASE = { minor: 1000, major: 480, boss: TUNING.superBoss }, SUPER_RANGE = 16;
 const superMult = () => abilityS() * abilityG() * (1 + Math.min(0.3, player.res * 0.004)) * (1 + 0.15 * Math.min(3, player.ap.overload || 0));
 const superPulses = [];
 let grenadeCooldown = 0;
+let classMoveState = null;   // active Bulwark Charge / Updraft Glide / Slipstep state
+function activityBlocked() {
+  return !!(player.dead || paused || waveState === 'select' || (typeof inStrike === 'function' && inStrike() && ['intro', 'results', 'fail'].includes(STRIKE.stageState)));
+}
+function resetClassAbilities(keepCd) {
+  superPulses.length = 0;
+  classMoveState = null;
+  if (typeof clearGrenadeZones === 'function') clearGrenadeZones();
+  player.slamWindupUntil = 0; player.slamSlowUntil = 0; player.stormUntil = 0;
+  player.veilStart = 0; player.veilUntil = 0; player.chargeDrUntil = 0;
+  if (!keepCd) { grenadeCooldown = 0; player.classCd = 0; player.classCdMax = 0; }
+}
 function doJump() {
-  if (player.dead || paused) return;
+  if (activityBlocked()) return;
+  if (classMoveState && classMoveState.kind === 'glide') return;
   if (player.jumps > 0) { if (!player.grounded && player.jumps === 1) exoDoubleJump(); player.velocity.y = 12.6; player.grounded = false; player.jumps--; playTone(140, 0.1, 'triangle', 0.05); }
 }
 function throwGrenade() {
-  if (grenadeCooldown > 0 || player.dead || paused) return;
+  if (grenadeCooldown > 0 || activityBlocked()) return;
+  if (gt < (player.stormUntil || 0)) { toast('Cannot throw grenade during Stormlash', '#66ddff'); return; }
+  const C = curClass();
   grenadeCooldown = grenadeCooldownTime();
   playTone(140, 0.15, 'sawtooth', 0.08);
   const dir = new THREE.Vector3(0, 0, -1).applyQuaternion(camera.quaternion);
   const o = camera.position.clone().addScaledVector(dir, 1.0);
-  spawnProjectile({ team: 'p', kind: 'grenade', x: o.x, y: o.y - 0.2, z: o.z, vx: dir.x * 21, vy: dir.y * 21 + 7, vz: dir.z * 21, gravity: 28.8, dmg: grenadeDamage(), radius: grenadeRadius(), color: 0xcc44ff, size: 0.2, life: 1.6 });
-  setStatus('GRENADE', 800);
+  spawnProjectile({ team: 'p', kind: 'grenade', gkind: C.grenade.id, element: C.element, x: o.x, y: o.y - 0.2, z: o.z, vx: dir.x * 21, vy: dir.y * 21 + 7, vz: dir.z * 21, gravity: 28.8, dmg: grenadeDamage(), radius: grenadeRadius(), color: C.grenade.color, size: 0.2, life: 1.6 });
+  setStatus(C.grenade.name.toUpperCase(), 800);
 }
-function useSuper() {
-  if (player.dead) return;
-  if (player.super < 100 || paused) {   // v9: never a silent miss (a hold can complete just as the bar drops, or while the game is paused)
+function pickVolleyTarget(ox, oz, range) {
+  let best = null, bestPri = -1, bestD = 1e12;
+  for (const e of enemies) {
+    const u = e.userData; if (u.dead || gt < u.spawnUntil) continue;
+    const d = Math.hypot(e.position.x - ox, e.position.z - oz);
+    if (d > range + u.r) continue;
+    const pri = u.tier === 'boss' ? 3 : u.tier === 'major' ? 2 : 1;
+    if (pri > bestPri || (pri === bestPri && d < bestD)) { bestPri = pri; bestD = d; best = e; }
+  }
+  return best;
+}
+function useSuper(caster) {
+  caster = caster || (typeof LOCAL_PLAYER !== 'undefined' ? LOCAL_PLAYER : { local: true, pos: camera.position, state: player });
+  const st = caster.state;
+  if (st.dead) return;
+  if (caster.local && (st.super < 100 || paused || waveState === 'select' || (typeof inStrike === 'function' && inStrike() && ['intro', 'results', 'fail'].includes(STRIKE.stageState)))) {
     const n = performance.now(); if (n - (useSuper.missAt || 0) > 1200) { useSuper.missAt = n; toast(paused ? 'Game paused: SUPER not used' : 'SUPER not ready', '#ff9a8a'); }
     return;
   }
-  player.super = 0; addSuper.shown = false;
+  const C = CLASSES[st.cls] || CLASSES.warlord;
+  st.super = 0; if (caster.local) addSuper.shown = false;
   sweep(120, 35, 0.7, 'sawtooth', 0.18); playTone(120, 0.3, 'square', 0.1);
-  const flash = document.createElement('div');
-  flash.style.cssText = 'position:fixed;inset:0;background:rgba(255,220,80,0.45);pointer-events:none;z-index:150;animation:flashOut 0.5s ease-out forwards;';
-  document.body.appendChild(flash); setTimeout(() => flash.remove(), 500);
-  let shakes = 0, offX = 0, offZ = 0;
-  const shake = setInterval(() => {
-    const nx = shakes > 8 ? 0 : (Math.random() - 0.5) * 0.3, nz = shakes > 8 ? 0 : (Math.random() - 0.5) * 0.3;
-    camera.position.x += nx - offX; camera.position.z += nz - offZ; offX = nx; offZ = nz;
-    if (++shakes > 9) clearInterval(shake);
-  }, 40);
-  superPulses.push({ at: gt, f: 0.5 }, { at: gt + 0.45, f: 0.25 }, { at: gt + 0.9, f: 0.25 });
-  player.superUntil = gt + 1.4;
+  if (caster.local) {
+    const flash = document.createElement('div');
+    flash.style.cssText = 'position:fixed;inset:0;background:' + C.accentCss + '55;pointer-events:none;z-index:150;animation:flashOut 0.5s ease-out forwards;';
+    document.body.appendChild(flash); setTimeout(() => flash.remove(), 500);
+    let shakes = 0, offX = 0, offZ = 0;
+    const shake = setInterval(() => {
+      const nx = shakes > 8 ? 0 : (Math.random() - 0.5) * 0.28, nz = shakes > 8 ? 0 : (Math.random() - 0.5) * 0.28;
+      camera.position.x += nx - offX; camera.position.z += nz - offZ; offX = nx; offZ = nz;
+      if (++shakes > 9) clearInterval(shake);
+    }, 40);
+  }
+  if (C.super.id === 'slam') {
+    st.slamWindupUntil = gt + 0.5;
+    st.superUntil = gt + 5.0;
+    st.slamSlowUntil = gt + 5.0;
+    const fracs = [0.55, 0.20, 0.15, 0.15];
+    for (let i = 0; i < 4; i++) superPulses.push({ kind: 'slam', caster, at: gt + 0.5 + i * 0.5, f: fracs[i], first: i === 0, color: C.accent, element: C.element });
+  } else if (C.super.id === 'storm') {
+    st.superUntil = gt + 1.2;
+    st.stormUntil = gt + 7.0;
+    for (let i = 0; i < 28; i++) superPulses.push({ kind: 'storm', caster, at: gt + 0.25 * (i + 1), f: 0.034, color: C.accent, element: C.element });
+  } else {
+    st.superUntil = gt + 1.2;
+    st.veilStart = gt + 2.4;
+    st.veilUntil = gt + 6.4;
+    for (let i = 0; i < 8; i++) superPulses.push({ kind: 'volley', caster, at: gt + i * 0.3, f: 0.12, color: C.accent, element: C.element });
+  }
   updateSuper();
-  setStatus('SUPER ACTIVATED', 1800);
+  if (caster.local) setStatus(C.super.name.toUpperCase(), 1800);
 }
-function runSuperPulse(f, first) {
-  const cx = camera.position.x, cz = camera.position.z, M = superMult();
-  fx('ring', cx, 0.1, cz, 0xffcc44, SUPER_RANGE, 0.6, 0.9);
-  if (!first) fx('burst', cx, 1.0, cz, 0xffaa22, SUPER_RANGE * 0.5, 0.35, 0.35);
-  sweep(first ? 140 : 200, 40, 0.3, 'sawtooth', 0.1);
-  for (const e of enemies.slice()) {
-    const u = e.userData; if (u.dead) continue;
-    const dist = Math.hypot(e.position.x - cx, e.position.z - cz);
-    if (dist < SUPER_RANGE + u.r) {
-      const dmg = SUPER_BASE[u.tier] * M * (1 - 0.35 * Math.min(1, dist / SUPER_RANGE)) * f;
-      const dealt = dealDamage(e, dmg, { element: 'solar', noSuper: true, ability: true, superHit: true });
-      if (dealt > 0) showDamageNumber(new THREE.Vector3(e.position.x, e.position.y + u.def.h, e.position.z), dealt, true);
-      if (!u.dead && u.tier !== 'boss' && first) { const k = 2.5 / (dist || 1); e.position.x += (e.position.x - cx) * k; e.position.z += (e.position.z - cz) * k; }
+function runSuperPulse(ev) {
+  const caster = ev.caster || (typeof LOCAL_PLAYER !== 'undefined' ? LOCAL_PLAYER : { pos: camera.position, state: player });
+  if (caster.state.dead) return;
+  const cx = caster.pos.x, cy = caster.pos.y, cz = caster.pos.z, M = superMult();
+  if (ev.kind === 'slam') {
+    const R = 12;
+    fx('ring', cx, 0.15, cz, ev.color, R, 0.55, 0.95);
+    fx('burst', cx, 1.0, cz, ev.color, 4.5, 0.35, 0.65);
+    for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3 + rand(0, 0.4); zap(new THREE.Vector3(cx, 1.0, cz), new THREE.Vector3(cx + Math.cos(a) * R, 0.8, cz + Math.sin(a) * R), ev.color); }
+    for (const e of enemies.slice()) {
+      const u = e.userData; if (u.dead || gt < u.spawnUntil) continue;
+      const dist = Math.hypot(e.position.x - cx, e.position.z - cz);
+      if (dist < R + u.r) {
+        const dmg = SUPER_BASE[u.tier] * M * ev.f;
+        const dealt = dealDamage(e, dmg, { element: ev.element, noSuper: true, ability: true, superHit: true });
+        if (dealt > 0) showDamageNumber(new THREE.Vector3(e.position.x, e.position.y + u.def.h, e.position.z), dealt, true, '#ff7a2a');
+        if (!u.dead && u.tier !== 'boss' && ev.first) {
+          const k = 3.5 / (dist || 1);
+          e.position.x += (e.position.x - cx) * k; e.position.z += (e.position.z - cz) * k;
+          pushOut(e.position, u.r);
+        }
+      }
     }
+  } else if (ev.kind === 'storm') {
+    const R = 14, cands = [];
+    for (const e of enemies) {
+      const u = e.userData; if (u.dead || gt < u.spawnUntil) continue;
+      const dist = Math.hypot(e.position.x - cx, e.position.z - cz);
+      if (dist <= R + u.r && segClear(cx, cz, e.position.x, e.position.z, 0.1)) cands.push({ e, dist });
+    }
+    cands.sort((a, b) => a.dist - b.dist);
+    for (const c of cands.slice(0, 3)) {
+      const e = c.e, u = e.userData;
+      zap(new THREE.Vector3(cx, cy - 0.15, cz), new THREE.Vector3(e.position.x, e.position.y + u.def.h * 0.6, e.position.z), ev.color);
+      const dmg = SUPER_BASE[u.tier] * M * ev.f;
+      const dealt = dealDamage(e, dmg, { element: ev.element, noSuper: true, ability: true, superHit: true });
+      if (dealt > 0) showDamageNumber(new THREE.Vector3(e.position.x, e.position.y + u.def.h, e.position.z), dealt, true, '#66ddff');
+    }
+  } else if (ev.kind === 'volley') {
+    const tgt = pickVolleyTarget(cx, cz, 18);
+    let dx = -Math.sin(yaw), dy = 0, dz = -Math.cos(yaw);
+    if (tgt) {
+      dx = tgt.position.x - cx; dy = (tgt.position.y + tgt.userData.def.h * 0.55) - (cy - 0.15); dz = tgt.position.z - cz;
+      const d = Math.hypot(dx, dy, dz) || 1; dx /= d; dy /= d; dz /= d;
+    }
+    spawnProjectile({ team: 'p', kind: 'blade', target: tgt, x: cx + dx * 0.8, y: cy - 0.15, z: cz + dz * 0.8, vx: dx * 40, vy: dy * 40, vz: dz * 40, gravity: 0, dmg: M * ev.f, color: ev.color, size: 0.16, life: 1.0 });
+    playTone(540, 0.06, 'triangle', 0.05);
   }
 }
 function updateSuper() {
-  while (superPulses.length && gt >= superPulses[0].at) { const p = superPulses.shift(); runSuperPulse(p.f, p.f === 0.5); }
+  for (let i = superPulses.length - 1; i >= 0; i--) {
+    const p = superPulses[i];
+    if (p.caster && p.caster.state && p.caster.state.dead) { superPulses.splice(i, 1); continue; }
+    if (gt >= p.at) { superPulses.splice(i, 1); runSuperPulse(p); }
+  }
+}
+// ---- Movement abilities (v12 CL-1: Bulwark Charge, Updraft Glide, Slipstep) ----
+function useClassAbility() {
+  if (activityBlocked()) return false;
+  if (gt < (player.slamWindupUntil || 0)) return false;
+  const C = curClass(), mv = C.move;
+  // Updraft Glide second tap ends glide and starts cooldown
+  if (mv.id === 'glide' && classMoveState && classMoveState.kind === 'glide') {
+    classMoveState = null;
+    player.classCdMax = classMoveCdTime(); player.classCd = player.classCdMax;
+    setStatus('GLIDE END', 450);
+    return true;
+  }
+  if ((player.classCd || 0) > 0 || classMoveState) return false;
+  if (mv.id === 'charge') {
+    const dx = -Math.sin(yaw), dz = -Math.cos(yaw);
+    classMoveState = { kind: 'charge', dx, dz, rem: 7.0, speed: 25, left: 0.28, hit: new Set(), dmg: grenadeDamage() * 0.20 };
+    player.chargeDrUntil = gt + 0.28 + 1.5;
+    player.classCdMax = classMoveCdTime(); player.classCd = player.classCdMax;
+    sweep(160, 80, 0.25, 'sawtooth', 0.1);
+    setStatus('BULWARK CHARGE', 800);
+    return true;
+  }
+  if (mv.id === 'glide') {
+    if (player.grounded) { player.velocity.y = 9.0; player.grounded = false; }
+    classMoveState = { kind: 'glide', left: 2.5 };
+    playTone(320, 0.15, 'sine', 0.06);
+    setStatus('UPDRAFT GLIDE', 800);
+    return true;
+  }
+  if (mv.id === 'slip') {
+    let ix = joyVec.x, iz = joyVec.y;
+    if (keys['KeyW'] || keys['ArrowUp']) iz += 1; if (keys['KeyS'] || keys['ArrowDown']) iz -= 1;
+    if (keys['KeyA'] || keys['ArrowLeft']) ix -= 1; if (keys['KeyD'] || keys['ArrowRight']) ix += 1;
+    const sin = Math.sin(yaw), cos = Math.cos(yaw);
+    let dx, dz;
+    if (Math.hypot(ix, iz) > 0.1) { dx = ix * cos - iz * sin; dz = -ix * sin - iz * cos; }
+    else { dx = sin; dz = cos; }   // backwards if idle
+    const l = Math.hypot(dx, dz) || 1; dx /= l; dz /= l;
+    classMoveState = { kind: 'slip', dx, dz, rem: 5.0, speed: 25, left: 0.20 };
+    player.invulnUntil = Math.max(player.invulnUntil, gt + 0.35);
+    player.classCdMax = classMoveCdTime(); player.classCd = player.classCdMax;
+    sweep(480, 220, 0.16, 'triangle', 0.07);
+    setStatus('SLIPSTEP', 600);
+    return true;
+  }
+  return false;
+}
+function stepClassMovement(ent, I, dt, mx, mz) {
+  const m = classMoveState; if (!m) return false;
+  const st = ent.state, p = ent.pos;
+  if (st.dead) { classMoveState = null; return false; }
+  if (m.kind === 'charge' || m.kind === 'slip') {
+    const stepD = Math.min(m.rem, m.speed * dt);
+    const n = Math.max(1, Math.ceil(stepD / 0.38)), sub = stepD / n;
+    let stopped = false;
+    for (let s = 0; s < n; s++) {
+      const bx = p.x + m.dx * sub, bz = p.z + m.dz * sub;
+      p.x = clamp(bx, WORLD.x0 + 0.5, WORLD.x1 - 0.5);
+      p.z = clamp(bz, WORLD.z0 + 0.5, WORLD.z1 - 0.5);
+      pushOut(p, 0.45);
+      if (m.kind === 'charge') {
+        if (Math.hypot(p.x - bx, p.z - bz) > 0.03) { stopped = true; break; }
+        // 1.5 m wide path: shove minors & majors 3 m aside, deal 0.20 B once
+        for (const e of enemies.slice()) {
+          const u = e.userData; if (u.dead || gt < u.spawnUntil || m.hit.has(e)) continue;
+          if (Math.hypot(e.position.x - p.x, e.position.z - p.z) < 0.75 + u.r) {
+            m.hit.add(e);
+            let dm = m.dmg; if (u.tier === 'boss') dm *= TUNING.nadeBoss;
+            const dealt = dealDamage(e, dm, { element: 'solar', noPerk: true, ability: true, src: 'charge' });
+            if (dealt > 0) showDamageNumber(new THREE.Vector3(e.position.x, e.position.y + u.def.h, e.position.z), dealt, false, '#ff7a2a');
+            if (!u.dead && u.tier !== 'boss') {
+              const px = -m.dz, pz = m.dx;
+              const side = ((e.position.x - p.x) * px + (e.position.z - p.z) * pz) >= 0 ? 1 : -1;
+              e.position.x += px * side * 3.0; e.position.z += pz * side * 3.0;
+              pushOut(e.position, u.r);
+            }
+          }
+        }
+      }
+    }
+    const fl = 1.6 + groundAt(p.x, p.z);
+    if (p.y < fl) { p.y = fl; st.grounded = true; st.jumps = 2; st.velocity.y = 0; }
+    m.rem -= stepD; m.left -= dt;
+    if (stopped || m.rem <= 0.01 || m.left <= 0) classMoveState = null;
+    return true;
+  }
+  if (m.kind === 'glide') {
+    const stepX = mx * 11 * dt, stepZ = mz * 11 * dt;
+    const dist = Math.hypot(stepX, stepZ), n = Math.max(1, Math.ceil(dist / 0.38));
+    for (let s = 0; s < n; s++) {
+      p.x = clamp(p.x + stepX / n, WORLD.x0 + 0.5, WORLD.x1 - 0.5);
+      p.z = clamp(p.z + stepZ / n, WORLD.z0 + 0.5, WORLD.z1 - 0.5);
+      pushOut(p, 0.45);
+    }
+    st.velocity.y = Math.max(-2.0, st.velocity.y - 41.4 * 0.12 * dt);
+    p.y += st.velocity.y * dt;
+    const fl = 1.6 + groundAt(p.x, p.z);
+    m.left -= dt;
+    if (p.y <= fl) {
+      p.y = fl; st.grounded = true; st.jumps = 2; st.velocity.y = 0;
+      classMoveState = null; player.classCdMax = classMoveCdTime(); player.classCd = player.classCdMax;
+    } else {
+      st.grounded = false;
+      if (m.left <= 0) { classMoveState = null; player.classCdMax = classMoveCdTime(); player.classCd = player.classCdMax; }
+    }
+    return true;
+  }
+  return false;
 }
 
 // =====================================================================
@@ -4568,7 +5216,7 @@ function pickZoneB(a) {
 function clearField(keepOrbs) {
   for (const e of enemies.slice()) removeEnemy(e);
   for (let i = projs.length - 1; i >= 0; i--) removeProj(i);
-  spawnQueue = []; bossQueue = []; spawnHook = null; if (typeof sdClear === 'function') sdClear();
+  spawnQueue = []; bossQueue = []; spawnHook = null; if (typeof sdClear === 'function') sdClear(); if (typeof resetClassAbilities === 'function') resetClassAbilities(false);
   if (!keepOrbs) for (let i = orbs.length - 1; i >= 0; i--) { scene.remove(orbs[i].m); orbs.splice(i, 1); }
 }
 function removeResultsProps() {
@@ -5019,7 +5667,8 @@ function openMissionSelect() {
 }
 function renderMissionSelect() {
   const box = $('ms-cards'), keepScroll = box.scrollLeft; box.innerHTML = '';
-  setText($('ms-stats'), 'Lv ' + player.level + '   PWR ' + player.power); $('ms-mats').innerHTML = matsHTML();
+  setText($('ms-stats'), (CLASSES[player.cls] ? CLASSES[player.cls].name + ' · ' : '') + 'Lv ' + player.level + '   PWR ' + player.power); $('ms-mats').innerHTML = matsHTML();
+  { const mc = $('ms-chars'); if (mc) { mc.disabled = !canSwitchChar(); mc.title = canSwitchChar() ? '' : 'Finish or abandon the Strike / return to Mission Select'; } }
   $('ms-back').style.display = patrolLive() ? '' : 'none';
   const card = (id, cls) => { const d = document.createElement('div'); d.className = 'mc ' + (cls || ''); d.id = id; box.appendChild(d); return d; };
   const def = STRIKE_DEFS.fallen_outpost, sp = prog.strikes.fallen_outpost || { clears: 0, bestTimeSec: 0 };
@@ -5051,6 +5700,8 @@ function renderMissionSelect() {
   }
   box.scrollLeft = keepScroll;
 }
+$('ms-chars').onclick = () => { if (!canSwitchChar()) { toast('Finish or abandon the Strike / return to Mission Select', '#ff9a8a'); return; } closeMissionSelect(); openCharSelect(); };
+$('switch-char-btn').onclick = () => { if (!canSwitchChar()) { toast('Finish or abandon the Strike / return to Mission Select', '#ff9a8a'); return; } $('pause-overlay').style.display = 'none'; openCharSelect(); };
 $('ms-gear').onclick = () => toggleInventory();
 $('ms-set').onclick = () => { msFromSettings = true; $('settings-overlay').style.display = 'flex'; syncSettingsUI(); };
 $('ms-back').onclick = () => { closeMissionSelect(); paused = false; };
@@ -5066,6 +5717,7 @@ $('missions-btn').onclick = () => {
 let leaveArm = 0;
 function syncLeaveButtons() {
   const on = inStrike() && STRIKE.stageState !== 'over', armed = on && leaveArm > Date.now();
+  { const sc = $('switch-char-btn'); if (sc) { const ok = canSwitchChar(); sc.disabled = !ok; sc.style.opacity = ok ? '1' : '0.45'; sc.title = ok ? '' : 'Finish or abandon the Strike / return to Mission Select'; } }
   for (const id of ['leave-strike-btn', 'leave-strike-set']) { const b = $(id); if (!b) continue; if (id === 'leave-strike-set') b.parentElement.style.display = on ? '' : 'none'; else b.style.display = on ? '' : 'none'; b.textContent = armed ? 'Tap again to leave the Strike' : (id === 'leave-strike-set' ? 'Leave Strike (abandon, lose its rewards)' : 'Leave Strike'); }
 }
 function leaveStrikeUI() {
@@ -5117,7 +5769,7 @@ if (/[?&](debug|qa)=1/.test(location.search)) {
 const gp = { pad: null, id: '', ps: false, connected: false, inputActive: false, usedAt: -9, prev: [], axesPrev: [0, 0, 0, 0], rt: false, ads: 0, sprint: false, moveOn: false,
   grenPend: 0, xHold: 0, xDone: false, yHold: 0, yDone: false, focus: null, panelRoot: null, rep: { dir: '', t: 0, n: 0 }, lookHold: 0,
   stats: { rumbles: 0, lastRumble: null, toasts: [] }, lastRumbleAt: -9 };
-const GP_MODALS = ['shop-overlay', 'inventory-overlay', 'save-overlay', 'settings-overlay', 'fail-overlay', 'ms-overlay', 'pause-overlay'];
+const GP_MODALS = ['char-del-modal', 'char-overlay', 'shop-overlay', 'inventory-overlay', 'save-overlay', 'settings-overlay', 'fail-overlay', 'ms-overlay', 'pause-overlay'];
 const gpGlyphs = () => gp.ps ? { a: '\u2715', b: '\u25CB', x: '\u25A1', y: '\u25B3', lb: 'L1', rb: 'R1', rt: 'R2', lt: 'L2', start: 'OPTIONS', back: 'SHARE' } : { a: 'A', b: 'B', x: 'X', y: 'Y', lb: 'LB', rb: 'RB', rt: 'RT', lt: 'LT', start: 'START', back: 'BACK' };
 const gpDead = () => clamp((settings.padDead == null ? 15 : settings.padDead) / 100, 0.03, 0.4);
 function gpRumble(strong, weak, ms) {
@@ -5220,6 +5872,8 @@ function gpAdjust(el, dir) {
 function gpBack(modal) {
   if (!modal) return;
   const id = modal.id;
+  if (id === 'char-del-modal') { $('char-del-cancel').click(); return; }
+  if (id === 'char-overlay') { if (charUiMode === 'create') { const b = $('char-pick-back'); if (b) b.click(); } return; }
   if (id === 'shop-overlay') { closeShop(); return; }
   if (id === 'inventory-overlay') { toggleInventory(); return; }
   if (id === 'settings-overlay') { $('set-close').click(); return; }
@@ -5277,6 +5931,8 @@ function gpGame(p, dt) {
   if (rtOn && !gp.rt) { gp.rt = true; fireHeld = true; shoot(); } else if (!rtOn && gp.rt) { gp.rt = false; if (!fireTouches.size) fireHeld = false; }
   // A jump
   if (gpEdge(p, 0)) doJump();
+  // B / R3 class movement ability (v12 CL-1)
+  if (gpEdge(p, 1) || gpEdge(p, 11)) useClassAbility();
   // X interact (hold 0.25s) - chest / shop / LEAVE prompt / results chest
   if (gpBtn(p, 2)) { gp.xHold += dt; if (!gp.xDone && gp.xHold >= 0.25) { gp.xDone = true; gpInteract(); } } else { gp.xHold = 0; gp.xDone = false; }
   // Y swap (tap) / power weapon (hold 0.4s)
@@ -5638,35 +6294,7 @@ const PGC = {   // Relay Yard palette
   container: [0x8a4b3a, 0x3d6285, 0x4f7358, 0x8b7a58], crate: 0x8b7a58, crate2: 0x6f6a5c, barrier: 0xa9afb6, pillar: 0x6c7886, console: 0x465362, rack: 0x56606c,
   cyan: 0x66ddff, amber: 0xffa040, red: 0xff5a3a, dim: 0x1f5f70
 };
-function hexRGB(h) { return [(h >> 16 & 255) / 255, (h >> 8 & 255) / 255, (h & 255) / 255]; }
-class BoxBatch {
-  constructor() { this.p = []; this.n = []; this.c = []; this.i = []; this.v = 0; }
-  face(a, b, c, d, nrm, rgb, sa, sb) {   // a,b = one edge (shade sa at a/d? -> sa for the 'low' pair a,d ; sb for 'high' pair b,c)
-    const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
-    const cx = uy * vz - uz * vy, cy = uz * vx - ux * vz, cz = ux * vy - uy * vx;
-    const flip = (cx * nrm[0] + cy * nrm[1] + cz * nrm[2]) < 0;
-    const vs = [a, b, c, d], sh = [sa, sb, sb, sa];
-    for (let k = 0; k < 4; k++) { this.p.push(vs[k][0], vs[k][1], vs[k][2]); this.n.push(nrm[0], nrm[1], nrm[2]); this.c.push(rgb[0] * sh[k], rgb[1] * sh[k], rgb[2] * sh[k]); }
-    const o = this.v; if (!flip) this.i.push(o, o + 1, o + 2, o, o + 2, o + 3); else this.i.push(o, o + 2, o + 1, o, o + 3, o + 2);
-    this.v += 4;
-  }
-  box(x0, y0, z0, x1, y1, z1, hex, v, flat) {   // 5 faces (no bottom); v = brightness multiplier; flat = no vertical gradient
-    const rgb = hexRGB(hex), m = v === undefined ? 1 : v, lo = flat ? 1 : 0.7;
-    this.face([x0, y1, z0], [x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [0, 1, 0], rgb, m, m);
-    this.face([x0, y0, z1], [x0, y1, z1], [x1, y1, z1], [x1, y0, z1], [0, 0, 1], rgb, 0.9 * m * lo, 0.9 * m);
-    this.face([x1, y0, z0], [x1, y1, z0], [x0, y1, z0], [x0, y0, z0], [0, 0, -1], rgb, 0.9 * m * lo, 0.9 * m);
-    this.face([x1, y0, z1], [x1, y1, z1], [x1, y1, z0], [x1, y0, z0], [1, 0, 0], rgb, 0.78 * m * lo, 0.78 * m);
-    this.face([x0, y0, z0], [x0, y1, z0], [x0, y1, z1], [x0, y0, z1], [-1, 0, 0], rgb, 0.78 * m * lo, 0.78 * m);
-  }
-  quad(x0, z0, x1, z1, y, hex, v) { const rgb = hexRGB(hex), m = v === undefined ? 1 : v; this.face([x0, y, z0], [x0, y, z1], [x1, y, z1], [x1, y, z0], [0, 1, 0], rgb, m, m); }
-  geo() {
-    const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.Float32BufferAttribute(this.p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(this.n, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(this.c, 3));
-    g.setIndex(this.v > 65000 ? new THREE.Uint32BufferAttribute(this.i, 1) : new THREE.Uint16BufferAttribute(this.i, 1));
-    g.computeBoundingSphere(); g.computeBoundingBox(); return g;
-  }
-  get empty() { return this.v === 0; }
-}
+// hexRGB + BoxBatch moved to top of p3.js (v12 CL-1 shared by class models & procgen)
 const pgVar = (a, b) => { let h = Math.imul((a * 73856093) ^ (b * 19349663), 0x5bd1e995); h ^= h >>> 15; return (h & 255) / 255; };   // stable per-position variation
 
 Object.assign(LV, { L: null, wd: null, rooms: [], doors: [], group: null, geos: [], mats: [], cur: -1, visited: new Set(), vis: null, portal: null, mast: null, fl: null, seedStr: '', buildMs: 0, lastGood: null, culled: true });
@@ -6922,15 +7550,20 @@ function stepPlayerEntity(ent, I, dt) {
   const sin = Math.sin(ent.yaw), cos = Math.cos(ent.yaw);
   const mx = ix * cos - iz * sin, mz = -ix * sin - iz * cos; // (ix, 0, -iz) rotated by yaw
   const dune = ent.local && st.armorPerks.dune ? 1 + AEV('dune', 'spd') : 1;
-  const spd = (st.sprinting ? 16.2 * dune : 9) * st.speedMult;
+  const slamSlow = (gt < (st.slamSlowUntil || 0)) ? 0.8 : 1;
   const p = ent.pos;
-  if (!st.dead) { p.x += mx * spd * dt; p.z += mz * spd * dt; pushOut(p, 0.45); }
-  if (!st.grounded) st.velocity.y -= 41.4 * dt;
-  p.y += st.velocity.y * dt;
-  const fl = 1.6 + groundAt(p.x, p.z);
-  if (st.grounded && st.velocity.y <= 0 && p.y > fl && p.y - fl < 0.3) p.y = fl;   // follow ramps down without hopping
-  if (p.y <= fl) { p.y = fl; st.grounded = true; st.jumps = 2; st.velocity.y = 0; }
-  else st.grounded = false;
+  if (ent.local && typeof stepClassMovement === 'function' && stepClassMovement(ent, I, dt, mx, mz)) {
+    // class movement ability (Bulwark Charge / Updraft Glide / Slipstep) handled sub-stepped displacement
+  } else {
+    const spd = (st.sprinting ? 16.2 * dune : 9) * st.speedMult * slamSlow;
+    if (!st.dead) { p.x += mx * spd * dt; p.z += mz * spd * dt; pushOut(p, 0.45); }
+    if (!st.grounded) st.velocity.y -= 41.4 * dt;
+    p.y += st.velocity.y * dt;
+    const fl = 1.6 + groundAt(p.x, p.z);
+    if (st.grounded && st.velocity.y <= 0 && p.y > fl && p.y - fl < 0.3) p.y = fl;   // follow ramps down without hopping
+    if (p.y <= fl) { p.y = fl; st.grounded = true; st.jumps = 2; st.velocity.y = 0; }
+    else st.grounded = false;
+  }
 }
 // RENDER side of the local entity: the camera follows the entity's look
 function syncPlayerRender(ent) { if (ent.local) { camera.rotation.y = ent.yaw; camera.rotation.x = ent.pitch; } }
@@ -6947,6 +7580,7 @@ function aiTarget(e) {
   for (const P of players) {
     if (P.state.dead) continue;
     let d = (P.pos.x - ex) * (P.pos.x - ex) + (P.pos.z - ez) * (P.pos.z - ez);
+    if (u && u.tier !== 'boss' && gt >= (P.state.veilStart || 0) && gt < (P.state.veilUntil || 0) && d > 49) continue;   // v12 CL-1: Rogue Veil
     if (P === cur) d *= 0.8;   // hysteresis: do not flip-flop between two equidistant players
     if (d < bd) { bd = d; best = P; }
   }
@@ -7135,6 +7769,466 @@ function crossSeeker(w, mz) {
   playTone(760, 0.08, 'triangle', 0.05);
   return true;
 }
+// =====================================================================
+//  v12 CL-1: LOW-POLY CLASS MODELS (BoxBatch) + CHARACTER SELECT / CREATE / DELETE UI
+//  Spec: design/specs/classes.md §§7-8
+// =====================================================================
+let CLASS_MAT_LIT = null, CLASS_MAT_GLOW = null;
+const CLASS_GEOS = {};
+const CLASS_THUMBS = {};
+
+function ensureClassMats() {
+  if (!CLASS_MAT_LIT) CLASS_MAT_LIT = new THREE.MeshLambertMaterial({ vertexColors: true });
+  if (!CLASS_MAT_GLOW) CLASS_MAT_GLOW = new THREE.MeshBasicMaterial({ vertexColors: true });
+}
+
+function buildClassGeos(cls) {
+  if (CLASS_GEOS[cls]) return CLASS_GEOS[cls];
+  ensureClassMats();
+  const torso = new BoxBatch(), legL = new BoxBatch(), legR = new BoxBatch(), glow = new BoxBatch();
+  const lodLit = new BoxBatch(), lodGlow = new BoxBatch();
+  let boxes = 0;
+  const B = (batch, x0, y0, z0, x1, y1, z1, hex, v, flat) => { boxes++; batch.box(x0, y0, z0, x1, y1, z1, hex, v, flat); };
+
+  if (cls === 'warlord') {
+    // Warlord: 1.95 x 0.95 m — broad shoulder plates, tall crested helm, heavy gauntlets, short tabard
+    const gm = 0x4a4f58, br = 0xc89a3a, dk = 0x333740, ac = 0xff7a2a;
+    // Torso (y relative to hip = 0.85..1.95)
+    B(torso, -0.24, 0.82, -0.15,  0.24, 1.00,  0.15, dk, 0.95);   // pelvis
+    B(torso, -0.26, 0.94, -0.16,  0.26, 1.02,  0.16, br, 1.0, true); // belt
+    B(torso, -0.30, 1.00, -0.19,  0.30, 1.54,  0.20, gm, 1.05);   // chest plate
+    B(torso, -0.22, 1.08, -0.28,  0.22, 1.48, -0.19, dk, 0.9);    // back pack
+    B(torso, -0.20, 1.52, -0.16,  0.20, 1.60,  0.16, br, 0.95);   // collar
+    B(torso, -0.14, 1.60, -0.15,  0.14, 1.88,  0.15, gm, 1.08);   // helm
+    B(torso, -0.04, 1.86, -0.17,  0.04, 1.95,  0.16, br, 1.1, true); // tall crest
+    // Broad shoulder plates
+    B(torso, -0.47, 1.38, -0.18, -0.28, 1.60,  0.18, gm, 1.1);
+    B(torso,  0.28, 1.38, -0.18,  0.47, 1.60,  0.18, gm, 1.1);
+    B(torso, -0.48, 1.56, -0.16, -0.29, 1.62,  0.16, br, 1.05, true);
+    B(torso,  0.29, 1.56, -0.16,  0.48, 1.62,  0.16, br, 1.05, true);
+    // Arms & heavy gauntlets
+    B(torso, -0.44, 1.10, -0.10, -0.30, 1.39,  0.10, dk, 0.95);
+    B(torso,  0.30, 1.10, -0.10,  0.44, 1.39,  0.10, dk, 0.95);
+    B(torso, -0.46, 0.84, -0.12, -0.29, 1.12,  0.13, gm, 1.0);
+    B(torso,  0.29, 0.84, -0.12,  0.46, 1.12,  0.13, gm, 1.0);
+    // Short tabard
+    B(torso, -0.16, 0.56,  0.15,  0.16, 0.95,  0.19, br, 0.92);
+    B(torso, -0.16, 0.58, -0.19,  0.16, 0.95, -0.15, br, 0.88);
+    // Legs (pivoted at hip y = 0.84, so local y in [-0.84..0])
+    B(legL, -0.22, -0.40, -0.12, -0.05,  0.00,  0.12, dk, 0.95);
+    B(legL, -0.23, -0.48, -0.13, -0.04, -0.34,  0.14, br, 0.98);
+    B(legL, -0.23, -0.76, -0.13, -0.04, -0.44,  0.13, gm, 1.0);
+    B(legL, -0.24, -0.84, -0.14, -0.03, -0.74,  0.18, dk, 0.9);
+    B(legR,  0.05, -0.40, -0.12,  0.22,  0.00,  0.12, dk, 0.95);
+    B(legR,  0.04, -0.48, -0.13,  0.23, -0.34,  0.14, br, 0.98);
+    B(legR,  0.04, -0.76, -0.13,  0.23, -0.44,  0.13, gm, 1.0);
+    B(legR,  0.03, -0.84, -0.14,  0.24, -0.74,  0.18, dk, 0.9);
+    // Glow accents (Cinder)
+    B(glow, -0.10, 1.71,  0.14,  0.10, 1.77,  0.17, ac, 1.0, true); // visor
+    B(glow, -0.08, 1.25,  0.19,  0.08, 1.37,  0.22, ac, 1.0, true); // chest core
+    B(glow, -0.47, 1.44,  0.17, -0.31, 1.50,  0.20, ac, 0.95, true);
+    B(glow,  0.31, 1.44,  0.17,  0.47, 1.50,  0.20, ac, 0.95, true);
+    B(glow, -0.46, 0.92,  0.12, -0.30, 0.97,  0.15, ac, 0.9, true);
+    B(glow,  0.30, 0.92,  0.12,  0.46, 0.97,  0.15, ac, 0.9, true);
+    // LOD (>25m)
+    lodLit.box(-0.30, 0.96, -0.18, 0.30, 1.56, 0.18, gm, 1.0);
+    lodLit.box(-0.47, 1.38, -0.16, 0.47, 1.60, 0.16, br, 1.0);
+    lodLit.box(-0.14, 1.58, -0.14, 0.14, 1.94, 0.14, gm, 1.05);
+    lodLit.box(-0.23, 0.00, -0.12, -0.04, 0.96, 0.12, dk, 0.95);
+    lodLit.box( 0.04, 0.00, -0.12,  0.23, 0.96, 0.12, dk, 0.95);
+    lodGlow.box(-0.10, 1.71, 0.13, 0.10, 1.77, 0.16, ac, 1.0, true);
+    lodGlow.box(-0.08, 1.25, 0.17, 0.08, 1.37, 0.20, ac, 1.0, true);
+  } else if (cls === 'cairnseer') {
+    // Cairnseer: 1.85 x 0.70 m — pointed hood, long tapered robe skirt (3 stacked boxes), floating Spark orb
+    const sl = 0x39404f, bn = 0xd8d2c0, dk = 0x262b36, ac = 0x66ddff;
+    // Long tapered robe skirt (3 stacked boxes)
+    B(torso, -0.26, 0.16, -0.19,  0.26, 0.44,  0.19, sl, 0.88);
+    B(torso, -0.23, 0.44, -0.17,  0.23, 0.72,  0.17, sl, 0.94);
+    B(torso, -0.20, 0.72, -0.15,  0.20, 0.98,  0.15, sl, 1.0);
+    B(torso, -0.21, 0.92, -0.16,  0.21, 1.00,  0.16, bn, 1.0, true); // sash
+    // Upper robe & bone mantle
+    B(torso, -0.22, 0.98, -0.15,  0.22, 1.48,  0.15, sl, 1.04);
+    B(torso, -0.32, 1.36, -0.16,  0.32, 1.52,  0.16, bn, 1.02);
+    B(torso, -0.18, 1.48, -0.15,  0.18, 1.56,  0.15, bn, 1.0);
+    // Pointed hood (3 stacked tapering boxes)
+    B(torso, -0.15, 1.54, -0.16,  0.15, 1.72,  0.14, sl, 1.05);
+    B(torso, -0.11, 1.72, -0.16,  0.11, 1.80,  0.10, sl, 1.08);
+    B(torso, -0.06, 1.80, -0.15,  0.06, 1.85,  0.04, bn, 1.05, true);
+    // Sleeves / arms
+    B(torso, -0.35, 1.12, -0.09, -0.22, 1.40,  0.09, sl, 0.96);
+    B(torso,  0.22, 1.12, -0.09,  0.35, 1.40,  0.09, sl, 0.96);
+    B(torso, -0.34, 0.88, -0.09, -0.23, 1.13,  0.10, bn, 0.95);
+    B(torso,  0.23, 0.88, -0.09,  0.34, 1.13,  0.10, bn, 0.95);
+    // Legs (subtle beneath robe)
+    B(legL, -0.16, -0.76, -0.09, -0.03, -0.20, 0.09, dk, 0.9);
+    B(legL, -0.17, -0.84, -0.10, -0.02, -0.74, 0.13, dk, 0.95);
+    B(legR,  0.03, -0.76, -0.09,  0.16, -0.20, 0.09, dk, 0.9);
+    B(legR,  0.02, -0.84, -0.10,  0.17, -0.74, 0.13, dk, 0.95);
+    // Glow accents (Volt + floating Spark orb beside right shoulder)
+    B(glow, -0.08, 1.62,  0.13,  0.08, 1.67,  0.16, ac, 1.0, true); // visor
+    B(glow,  0.38, 1.54,  0.02,  0.50, 1.66,  0.14, ac, 1.0, true); // Spark orb core
+    B(glow,  0.35, 1.58,  0.05,  0.53, 1.62,  0.11, bn, 1.0, true); // orb ring
+    B(glow, -0.04, 0.22,  0.19,  0.04, 0.92,  0.20, ac, 0.9, true); // robe front trim
+    B(glow, -0.34, 0.92,  0.09, -0.23, 0.96,  0.11, ac, 0.9, true); // left cuff
+    B(glow,  0.23, 0.92,  0.09,  0.34, 0.96,  0.11, ac, 0.9, true); // right cuff
+    // LOD (>25m)
+    lodLit.box(-0.24, 0.16, -0.17, 0.24, 0.98, 0.17, sl, 0.95);
+    lodLit.box(-0.26, 0.98, -0.15, 0.26, 1.52, 0.15, bn, 1.0);
+    lodLit.box(-0.14, 1.52, -0.15, 0.14, 1.85, 0.12, sl, 1.05);
+    lodGlow.box(0.38, 1.54, 0.02, 0.50, 1.66, 0.14, ac, 1.0, true);
+    lodGlow.box(-0.08, 1.62, 0.12, 0.08, 1.67, 0.15, ac, 1.0, true);
+  } else {
+    // Rogue: 1.70 x 0.62 m — lean, low hood, scarf tail trailing back, two hip blades, back quiver-box
+    const dk = 0x2c2f3a, lt = 0x5b4636, st = 0x3b404e, ac = 0x9a6bff;
+    B(torso, -0.17, 0.78, -0.12,  0.17, 0.94,  0.12, dk, 0.95);   // pelvis
+    B(torso, -0.19, 0.90, -0.13,  0.19, 0.96,  0.13, lt, 1.0, true); // utility belt
+    B(torso, -0.20, 0.95, -0.12,  0.20, 1.40,  0.13, dk, 1.02);   // lean torso
+    B(torso, -0.18, 1.04, -0.13,  0.18, 1.34,  0.14, lt, 0.96);   // leather chest harness
+    B(torso, -0.13, 1.40, -0.13,  0.13, 1.66,  0.13, dk, 1.05);   // low hood
+    B(torso, -0.14, 1.64, -0.14,  0.14, 1.70,  0.11, st, 1.05);   // hood brow
+    // Scarf + trailing tail
+    B(torso, -0.18, 1.36, -0.15,  0.18, 1.45,  0.15, lt, 1.04);
+    B(torso, -0.11, 1.04, -0.26,  0.11, 1.40, -0.15, lt, 0.96);
+    B(torso, -0.09, 0.74, -0.34,  0.09, 1.08, -0.23, lt, 0.90);
+    // Back quiver-box
+    B(torso,  0.04, 1.05, -0.22,  0.18, 1.46, -0.12, st, 0.98);
+    // Lean arms
+    B(torso, -0.31, 1.08, -0.07, -0.20, 1.37,  0.08, dk, 0.98);
+    B(torso,  0.20, 1.08, -0.07,  0.31, 1.37,  0.08, dk, 0.98);
+    B(torso, -0.30, 0.84, -0.07, -0.21, 1.10,  0.09, lt, 0.96);
+    B(torso,  0.21, 0.84, -0.07,  0.30, 1.10,  0.09, lt, 0.96);
+    // Two hip blade sheaths
+    B(torso, -0.25, 0.64, -0.06, -0.19, 0.94,  0.04, st, 1.0);
+    B(torso,  0.19, 0.64, -0.06,  0.25, 0.94,  0.04, st, 1.0);
+    // Legs (pivoted at hip y = 0.80)
+    B(legL, -0.17, -0.40, -0.09, -0.04,  0.00,  0.09, dk, 0.98);
+    B(legL, -0.16, -0.72, -0.08, -0.04, -0.38,  0.09, lt, 0.95);
+    B(legL, -0.17, -0.80, -0.09, -0.03, -0.70,  0.13, dk, 0.92);
+    B(legR,  0.04, -0.40, -0.09,  0.17,  0.00,  0.09, dk, 0.98);
+    B(legR,  0.04, -0.72, -0.08,  0.16, -0.38,  0.09, lt, 0.95);
+    B(legR,  0.03, -0.80, -0.09,  0.17, -0.70,  0.13, dk, 0.92);
+    // Glow accents (Gloom)
+    B(glow, -0.08, 1.52,  0.12,  0.08, 1.57,  0.15, ac, 1.0, true); // visor
+    B(glow, -0.25, 0.56, -0.04, -0.20, 0.72,  0.02, ac, 1.0, true); // left hip blade edge
+    B(glow,  0.20, 0.56, -0.04,  0.25, 0.72,  0.02, ac, 1.0, true); // right hip blade edge
+    B(glow, -0.09, 0.74, -0.35,  0.09, 0.79, -0.32, ac, 0.95, true); // scarf tail tip
+    B(glow,  0.07, 1.38, -0.23,  0.15, 1.45, -0.20, ac, 0.95, true); // quiver glow
+    // LOD (>25m)
+    lodLit.box(-0.20, 0.80, -0.12, 0.20, 1.40, 0.12, dk, 1.0);
+    lodLit.box(-0.13, 1.40, -0.13, 0.13, 1.70, 0.12, lt, 1.0);
+    lodLit.box(-0.17, 0.00, -0.09, -0.04, 0.80, 0.09, dk, 0.95);
+    lodLit.box( 0.04, 0.00, -0.09,  0.17, 0.80, 0.09, dk, 0.95);
+    lodGlow.box(-0.08, 1.52, 0.11, 0.08, 1.57, 0.14, ac, 1.0, true);
+    lodGlow.box(-0.25, 0.58, -0.03, -0.20, 0.72, 0.02, ac, 1.0, true);
+  }
+
+  const gTorso = torso.geo(), gLegL = legL.geo(), gLegR = legR.geo(), gGlow = glow.geo();
+  const gLodLit = lodLit.geo(), gLodGlow = lodGlow.geo();
+  const tris = (gTorso.index.count + gLegL.index.count + gLegR.index.count + gGlow.index.count) / 3;
+  const lodTris = (gLodLit.index.count + gLodGlow.index.count) / 3;
+  const bytes = [gTorso, gLegL, gLegR, gGlow].reduce((s, g) => s + g.attributes.position.array.byteLength + g.attributes.normal.array.byteLength + g.attributes.color.array.byteLength + g.index.array.byteLength, 0);
+  const hipY = cls === 'rogue' ? 0.80 : 0.84;
+  CLASS_GEOS[cls] = { torso: gTorso, legL: gLegL, legR: gLegR, glow: gGlow, lodLit: gLodLit, lodGlow: gLodGlow, hipY, boxes, tris, drawCalls: 4, lodTris, lodDrawCalls: 2, bytes };
+  return CLASS_GEOS[cls];
+}
+
+function getClassModelStats(cls) {
+  const g = buildClassGeos(cls);
+  return { cls, boxes: g.boxes, tris: g.tris, drawCalls: g.drawCalls, lodTris: g.lodTris, lodDrawCalls: g.lodDrawCalls, bytes: g.bytes };
+}
+
+function createClassModel(cls) {
+  const g = buildClassGeos(cls);
+  const root = new THREE.Group();
+  const hi = new THREE.Group();
+  const mTorso = new THREE.Mesh(g.torso, CLASS_MAT_LIT);
+  const mLegL = new THREE.Mesh(g.legL, CLASS_MAT_LIT); mLegL.position.y = g.hipY;
+  const mLegR = new THREE.Mesh(g.legR, CLASS_MAT_LIT); mLegR.position.y = g.hipY;
+  const mGlow = new THREE.Mesh(g.glow, CLASS_MAT_GLOW);
+  for (const m of [mTorso, mLegL, mLegR, mGlow]) m.raycast = noopRaycast;
+  hi.add(mTorso, mLegL, mLegR, mGlow);
+  if (cls === 'rogue') hi.rotation.x = 0.06;   // slight forward lean
+
+  const lod = new THREE.Group(); lod.visible = false;
+  const mLodLit = new THREE.Mesh(g.lodLit, CLASS_MAT_LIT);
+  const mLodGlow = new THREE.Mesh(g.lodGlow, CLASS_MAT_GLOW);
+  mLodLit.raycast = noopRaycast; mLodGlow.raycast = noopRaycast;
+  lod.add(mLodLit, mLodGlow);
+  root.add(hi, lod);
+
+  let phase = 0;
+  root.userData = {
+    cls, hi, lod, torso: mTorso, legL: mLegL, legR: mLegR, glow: mGlow,
+    setLod(far) { hi.visible = !far; lod.visible = !!far; },
+    animate(dt, st) {
+      st = st || {};
+      if (st.downed) { root.rotation.x = -1.396; root.position.y = -0.5; return; }
+      const spd = st.speed || 0;
+      phase += dt * (spd > 0.2 ? 7 * Math.min(1.6, spd / 9) : 3.14);
+      if (hi.visible) {
+        const sw = spd > 0.2 ? Math.sin(phase) * 0.6 : 0;
+        mLegL.rotation.x = sw; mLegR.rotation.x = -sw;
+        hi.position.y = spd > 0.2 ? Math.abs(Math.sin(phase)) * 0.04 : Math.sin(phase * 0.5) * 0.015;
+        hi.rotation.x = (cls === 'rogue' ? 0.06 : 0) + (st.sprinting ? 0.21 : 0);
+      } else {
+        lod.position.y = spd > 0.2 ? Math.abs(Math.sin(phase)) * 0.04 : 0;
+      }
+    }
+  };
+  return root;
+}
+
+// Render all 3 class thumbnails ONCE into a 192x256 WebGLRenderTarget and cache as data URLs (0 per-frame cost when closed)
+function renderClassThumbs() {
+  if (CLASS_THUMBS.warlord && CLASS_THUMBS.cairnseer && CLASS_THUMBS.rogue) return CLASS_THUMBS;
+  const W = 192, H = 256;
+  const rt = new THREE.WebGLRenderTarget(W, H, { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, format: THREE.RGBAFormat });
+  const sc = new THREE.Scene();
+  sc.background = new THREE.Color(0x0f1520);
+  sc.add(new THREE.HemisphereLight(0xd8e8ff, 0x262e3d, 1.05));
+  const dl = new THREE.DirectionalLight(0xfff4e0, 0.95); dl.position.set(2.2, 3.8, 3.2); sc.add(dl);
+  const rim = new THREE.DirectionalLight(0x66aaff, 0.45); rim.position.set(-2.5, 2.0, -2.5); sc.add(rim);
+  const cam = new THREE.PerspectiveCamera(34, W / H, 0.1, 20);
+  cam.position.set(0.35, 1.15, 3.65); cam.lookAt(0, 0.96, 0);
+
+  const prevTarget = renderer.getRenderTarget();
+  const buf = new Uint8Array(W * H * 4);
+  const c2 = document.createElement('canvas'); c2.width = W; c2.height = H;
+  const ctx = c2.getContext('2d');
+  const img = ctx.createImageData(W, H);
+
+  for (const cls of CLASS_IDS) {
+    const m = createClassModel(cls);
+    m.rotation.y = 0.28;
+    sc.add(m);
+    renderer.setRenderTarget(rt);
+    renderer.clear();
+    renderer.render(sc, cam);
+    renderer.readRenderTargetPixels(rt, 0, 0, W, H, buf);
+    sc.remove(m);
+    // Flip Y for 2D canvas
+    for (let y = 0; y < H; y++) {
+      const srcRow = (H - 1 - y) * W * 4, dstRow = y * W * 4;
+      img.data.set(buf.subarray(srcRow, srcRow + W * 4), dstRow);
+    }
+    ctx.putImageData(img, 0, 0);
+    CLASS_THUMBS[cls] = c2.toDataURL('image/png');
+  }
+  renderer.setRenderTarget(prevTarget);
+  rt.dispose();
+  return CLASS_THUMBS;
+}
+
+// =====================================================================
+//  CHARACTER SELECT / CREATE / FORCED PICK / HOLD-TO-DELETE UI
+// =====================================================================
+let charUiMode = 'slots';   // 'slots' | 'create' | 'forced'
+let charPickSel = 'warlord';
+let charForcedIdx = 0;
+let charDelHoldTimer = 0, charDelHoldRaf = 0, charDelIdx = -1;
+
+const charOpen = () => { const el = $('char-overlay'); return !!(el && el.style.display === 'flex'); };
+const canSwitchChar = () => waveState === 'select';
+
+function fmtLastPlayed(ts) {
+  if (!ts || !isFinite(ts)) return 'New';
+  const diff = Date.now() - ts;
+  if (diff < 120000) return 'Just now';
+  try { return new Date(ts).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); }
+  catch (e) { return 'Earlier'; }
+}
+
+function closeCharSelect() {
+  const el = $('char-overlay'); if (el) el.style.display = 'none';
+  const dm = $('char-del-modal'); if (dm) dm.style.display = 'none';
+  cancelDelHold();
+  if (typeof handleOrientation === 'function') handleOrientation();
+}
+
+function openCharSelect() {
+  syncActiveChar();
+  renderClassThumbs();
+  charUiMode = 'slots';
+  paused = true; fireHeld = false; mouseHeld = false;
+  for (const id of ['pause-overlay', 'settings-overlay', 'inventory-overlay', 'shop-overlay', 'save-overlay', 'ms-overlay', 'fail-overlay']) {
+    const o = $(id); if (o) o.style.display = 'none';
+  }
+  $('char-overlay').style.display = 'flex';
+  $('orient-msg').style.display = 'none';   // §7.2: character select works in portrait
+  renderCharOverlay();
+}
+
+function openClassPick(opts) {
+  opts = opts || {};
+  renderClassThumbs();
+  charUiMode = opts.forced ? 'forced' : 'create';
+  charForcedIdx = opts.charIndex | 0;
+  charPickSel = 'warlord';
+  paused = true; fireHeld = false; mouseHeld = false;
+  for (const id of ['pause-overlay', 'settings-overlay', 'inventory-overlay', 'shop-overlay', 'save-overlay', 'ms-overlay', 'fail-overlay']) {
+    const o = $(id); if (o) o.style.display = 'none';
+  }
+  $('char-overlay').style.display = 'flex';
+  $('orient-msg').style.display = 'none';
+  renderCharOverlay();
+}
+
+function cancelDelHold() {
+  clearTimeout(charDelHoldTimer); cancelAnimationFrame(charDelHoldRaf);
+  charDelHoldTimer = 0; charDelHoldRaf = 0;
+  document.querySelectorAll('.char-del-btn .fill').forEach(f => f.style.width = '0%');
+}
+
+function openDeleteModal(idx) {
+  if (characters.length <= 1 || idx < 0 || idx >= characters.length) return;
+  charDelIdx = idx;
+  const c = characters[idx], C = CLASSES[c.cls];
+  const nm = (C ? C.name : 'Character') + ' ' + (idx + 1);
+  $('char-del-body').textContent = 'Delete ' + nm + ' (Power ' + calcPowerFor(c.equip) + ')? All equipped items are kept and returned to the shared pool. Currencies, collection, and progress are untouched.';
+  $('char-del-modal').style.display = 'flex';
+  setTimeout(() => { const b = $('char-del-cancel'); if (b) b.focus(); }, 20);
+}
+
+function renderCharOverlay() {
+  const title = $('char-title'), sub = $('char-sub'), grid = $('char-grid'), foot = $('char-foot');
+  grid.innerHTML = ''; foot.innerHTML = '';
+  grid.classList.toggle('pick-mode', charUiMode !== 'slots');
+
+  if (charUiMode === 'slots') {
+    title.textContent = 'SELECT CHARACTER';
+    sub.textContent = 'Shared vault (' + inventory.length + '/' + MAX_INV + ' items) · Account Power ' + fmtN(accountPower());
+    for (let i = 0; i < MAX_CHARS; i++) {
+      const c = characters[i];
+      if (c) {
+        const C = CLASSES[c.cls] || CLASSES.warlord;
+        const card = ce('div', 'char-card' + (i === activeChar ? ' active' : ''));
+        card.style.borderColor = i === activeChar ? C.accentCss : '#334';
+        const pwr = calcPowerFor(c.equip);
+        card.innerHTML =
+          '<div class="char-thumb"><img src="' + (CLASS_THUMBS[C.id] || '') + '" alt="' + C.name + '"></div>' +
+          '<div class="char-info">' +
+            '<div class="char-name" style="color:' + C.accentCss + '">' + C.name + ' <small>Slot ' + (i + 1) + '</small></div>' +
+            '<div class="char-meta">POWER <b>' + fmtN(pwr) + '</b> &bull; Lv ' + (c.level || 1) + ' &bull; ' + C.elemLabel + '</div>' +
+            '<div class="char-time">Last played: ' + fmtLastPlayed(c.lastPlayed) + '</div>' +
+          '</div>';
+        const acts = ce('div', 'char-acts');
+        const playBtn = ce('button', 'char-play-btn', 'PLAY');
+        playBtn.type = 'button'; playBtn.dataset.slot = String(i);
+        playBtn.style.background = C.accentCss;
+        playBtn.onclick = () => {
+          if (c.cls === null) { openClassPick({ forced: true, charIndex: i }); return; }
+          switchCharacter(i);
+          closeCharSelect();
+          openMissionSelect();
+        };
+        acts.appendChild(playBtn);
+        if (characters.length > 1) {
+          const delBtn = ce('button', 'char-del-btn', '<span class="fill"></span><span>HOLD 2s TO DELETE</span>');
+          delBtn.type = 'button'; delBtn.dataset.delSlot = String(i);
+          const startHold = ev => {
+            ev.preventDefault(); cancelDelHold();
+            const t0 = performance.now(), fill = delBtn.querySelector('.fill');
+            const tick = () => {
+              const p = Math.min(1, (performance.now() - t0) / 2000);
+              if (fill) fill.style.width = (p * 100).toFixed(1) + '%';
+              if (p < 1) charDelHoldRaf = requestAnimationFrame(tick);
+            };
+            charDelHoldRaf = requestAnimationFrame(tick);
+            charDelHoldTimer = setTimeout(() => { cancelDelHold(); openDeleteModal(i); }, 2000);
+          };
+          delBtn.addEventListener('pointerdown', startHold);
+          delBtn.addEventListener('pointerup', cancelDelHold);
+          delBtn.addEventListener('pointerleave', cancelDelHold);
+          delBtn.addEventListener('pointercancel', cancelDelHold);
+          acts.appendChild(delBtn);
+        }
+        card.appendChild(acts);
+        grid.appendChild(card);
+      } else {
+        const card = ce('div', 'char-card empty');
+        card.innerHTML = '<div class="char-empty-lbl">EMPTY SLOT ' + (i + 1) + '</div><div class="char-empty-sub">Create a new character. Class is locked to this slot; inventory is shared.</div>';
+        const btn = ce('button', 'char-create-btn', 'CREATE');
+        btn.type = 'button'; btn.dataset.createSlot = String(i);
+        btn.onclick = () => openClassPick({ forced: false });
+        card.appendChild(btn);
+        grid.appendChild(card);
+      }
+    }
+  } else {
+    const forced = charUiMode === 'forced';
+    title.textContent = forced ? 'CHOOSE YOUR CLASS' : 'CREATE CHARACTER';
+    sub.textContent = forced ? 'Your existing progress and gear are kept. Pick a class for Character 1 (locked to this character).' : 'Pick a class (locked to this character). All items in your vault are shared.';
+    for (const clsId of CLASS_IDS) {
+      const C = CLASSES[clsId];
+      const card = ce('div', 'char-card pick' + (charPickSel === clsId ? ' active' : ''));
+      card.dataset.cls = clsId;
+      card.style.borderColor = charPickSel === clsId ? C.accentCss : '#334';
+      card.innerHTML =
+        '<div class="char-thumb"><img src="' + (CLASS_THUMBS[clsId] || '') + '" alt="' + C.name + '"></div>' +
+        '<div class="char-info">' +
+          '<div class="char-name" style="color:' + C.accentCss + '">' + C.name + ' <small>' + C.elemLabel + '</small></div>' +
+          '<div class="char-role">' + C.role + '</div>' +
+          '<div class="char-kit">Grenade: <b>' + C.grenade.name + '</b><br>Super: <b>' + C.super.name + '</b><br>Move: <b>' + C.move.name + '</b></div>' +
+        '</div>';
+      card.onclick = () => { charPickSel = clsId; renderCharOverlay(); };
+      grid.appendChild(card);
+    }
+    if (!forced) {
+      const backBtn = ce('button', 'char-back-btn', 'BACK');
+      backBtn.type = 'button'; backBtn.id = 'char-pick-back';
+      backBtn.onclick = () => { charUiMode = 'slots'; renderCharOverlay(); };
+      foot.appendChild(backBtn);
+    }
+    const confBtn = ce('button', 'char-confirm-btn', 'CONFIRM ' + CLASSES[charPickSel].name.toUpperCase());
+    confBtn.type = 'button'; confBtn.id = 'char-pick-confirm';
+    confBtn.style.background = CLASSES[charPickSel].accentCss;
+    confBtn.onclick = () => {
+      if (forced) {
+        const c = characters[charForcedIdx];
+        if (c) { c.cls = charPickSel; c.lastPlayed = Date.now(); hydrateActiveChar(charForcedIdx); saveGame(); }
+        charUiMode = 'slots';
+        renderCharOverlay();
+      } else {
+        const created = createCharacter(charPickSel);
+        if (created) {
+          charUiMode = 'slots';
+          renderCharOverlay();
+        }
+      }
+    };
+    foot.appendChild(confBtn);
+  }
+}
+
+function updateClassBtnLabel() {
+  const b = $('class-btn'); if (!b) return;
+  const C = curClass();
+  setText(b, C.move.label);
+  b.style.borderColor = C.accentCss;
+}
+function updateClassBtnRing() {
+  const b = $('class-btn'); if (!b) return;
+  const cd = player.classCd || 0, max = player.classCdMax || 1;
+  const C = curClass();
+  if (classMoveState && classMoveState.kind === 'glide') {
+    b.style.background = 'radial-gradient(circle, rgba(102,221,255,0.45), rgba(20,40,60,0.85))';
+    b.style.opacity = '1';
+  } else if (cd > 0.05) {
+    const pct = clamp(1 - cd / max, 0, 1) * 360;
+    b.style.background = 'conic-gradient(' + C.accentCss + ' ' + pct.toFixed(0) + 'deg, rgba(20,24,34,0.85) 0deg)';
+    b.style.opacity = '0.72';
+  } else {
+    b.style.background = 'rgba(24,30,42,0.72)';
+    b.style.opacity = '1';
+  }
+}
+
+// Wire delete modal buttons
+if ($('char-del-cancel')) $('char-del-cancel').onclick = () => { $('char-del-modal').style.display = 'none'; charDelIdx = -1; };
+if ($('char-del-confirm')) $('char-del-confirm').onclick = () => {
+  const idx = charDelIdx; $('char-del-modal').style.display = 'none'; charDelIdx = -1;
+  if (deleteCharacter(idx)) { toast('Character deleted. All items returned to shared vault.', '#ffd45a'); renderCharOverlay(); }
+};
 
 // =====================================================================
 //  INVENTORY UI
@@ -7174,7 +8268,7 @@ function doDismantle(it) {
   renderInventory();
 }
 let bulkConfirm = null;
-function bulkTargets(maxRarity) { return inventory.filter(i => !isEquipped(i) && !i.locked && i.rarity <= maxRarity); }
+function bulkTargets(maxRarity) { return inventory.filter(i => !isEquippedAny(i) && !i.locked && i.rarity <= maxRarity); }
 function doBulk(maxRarity) {
   const list = bulkTargets(maxRarity); if (!list.length) return;
   if (bulkConfirm !== maxRarity) { bulkConfirm = maxRarity; renderInventory(); clearTimeout(doBulk._t); doBulk._t = setTimeout(() => { bulkConfirm = null; if ($('inventory-overlay').style.display === 'flex') renderInventory(); }, 2800); return; }
@@ -7229,9 +8323,12 @@ function renderInventory() {
       const hmk = hallmarkOf(it), hmTxt = hmk ? '<span class="hmchip" style="color:' + hex(THEMES[hmk.act].tint.trim) + '">\u25C6 ' + HALLMARKS[hmk.hallmark].name + ' ' + hmPips((player.hm && player.hm[hmk.act]) || 0) + '</span>' : '';
       const extra = (perks ? perks : (it.kind === 'armor' ? 'Res ' + fmtN(it.stats.res) + ' / Rec ' + fmtN(it.stats.rec) + ' / Mob ' + fmtN(it.stats.mob) : '')) + (hmTxt ? (perks || it.kind === 'armor' ? '<br>' : '') + hmTxt : '');
       const eqd = isEquipped(it);
+      const owner = equippedOwner(it);
+      const onOther = !!(owner && characters.length && owner.index !== activeChar);
+      const badgeHtml = eqd ? '<span class="tag">EQUIPPED</span>' : (onOther ? '<span class="tag other">' + charBadgeText(owner) + '</span>' : '');
       const row = ce('div', 'inv-item' + (eqd ? ' equipped' : '') + (it.id === selId ? ' sel' : ''));
       row.style.borderLeftColor = bcol(it);
-      row.innerHTML = '<div class="main"><b style="color:' + rcol(it) + '">' + it.name + '</b>' + (eqd ? '<span class="tag">EQUIPPED</span>' : '') +
+      row.innerHTML = '<div class="main"><b style="color:' + rcol(it) + '">' + it.name + '</b>' + badgeHtml +
         '<br><small>' + RARITIES[it.rarity].name + ' &bull; PWR <b style="color:#ffd45a">' + fmtN(it.power) + '</b>' + delta + (it.rarity === 3 ? ' &bull; <span style="color:#f0c830">Lv ' + exoLv(it) + '/' + EXO_MAXLV + (exoXpReady(it) ? ' \u2191' : '') + '</span>' : '') + (it.kind === 'weapon' ? ' &bull; ' + ELEMENTS[it.element].name : '') + '</small>' +
         (extra ? '<br><small>' + extra + '</small>' : '') + '</div>';
       row.onclick = () => { selId = it.id; renderInventory(); };
@@ -7240,9 +8337,9 @@ function renderInventory() {
         lb.onclick = ev => { ev.stopPropagation(); toggleLock(it); renderInventory(); }; row.appendChild(lb); }
       if (!eqd) {
         const acts = ce('div', 'acts');
-        const eb = ce('button', 'btn-eq', 'EQUIP'); eb.onclick = ev => { ev.stopPropagation(); if (equipItem(it)) toast('Equipped ' + it.name, rcol(it)); renderInventory(); };
+        const eb = ce('button', 'btn-eq', onOther ? 'MOVE' : 'EQUIP'); eb.onclick = ev => { ev.stopPropagation(); if (equipItem(it)) toast((onOther ? 'Moved ' : 'Equipped ') + it.name, rcol(it)); renderInventory(); };
         const v = dismantleValue(it), armed = dmConfirm === it.id;
-        const db = ce('button', 'btn-dm' + (armed ? ' arm' : ''), it.locked ? 'LOCKED' : armed ? 'SURE?' : 'DISMANTLE<br>+' + v.g + '\u25C6' + (v.s ? ' +' + v.s + '\u2756' : '')); db.disabled = !!it.locked;
+        const db = ce('button', 'btn-dm' + (armed ? ' arm' : ''), onOther ? 'ON OTHER' : it.locked ? 'LOCKED' : armed ? 'SURE?' : 'DISMANTLE<br>+' + v.g + '\u25C6' + (v.s ? ' +' + v.s + '\u2756' : '')); db.disabled = !!it.locked || onOther;
         db.onclick = ev => { ev.stopPropagation(); doDismantle(it); };
         acts.appendChild(eb); acts.appendChild(db); row.appendChild(acts);
       }
@@ -7542,11 +8639,12 @@ const joyZone = $('joystick-zone'), joyBase = $('joy-base'), joyKnob = $('joysti
 const LAYOUT = {
   'shoot-btn':   { d: 96, x: 134, y: 108 },
   'jump-btn':    { d: 64, x: 52,  y: 250 },
+  'class-btn':   { d: 52, x: 34,  y: 172 },
   'grenade-btn': { d: 52, x: 34,  y: 38 },
   'super-btn':   { d: 58, x: 34,  y: 106 },
   'swap-btn':    { d: 46, center: true, y: 30 }
 };
-const LAYOUT_OPP = { 'grenade-btn': { d: 52, x: 196, y: 38 }, 'super-btn': { d: 58, x: 196, y: 106 } };   // Settings > Abilities: move-hand side
+const LAYOUT_OPP = { 'grenade-btn': { d: 52, x: 196, y: 38 }, 'super-btn': { d: 58, x: 196, y: 106 }, 'class-btn': { d: 52, x: 196, y: 172 } };   // Settings > Abilities: move-hand side
 const JOY = { r: 56, x: 90, y: 84 };   // fixed-stick base centre from the off-hand edge / bottom
 let uiScale = 1, joyBaseX = 90, joyBaseY = 300, joyRadius = 56;
 function applyLayout() {
@@ -7560,7 +8658,8 @@ function applyLayout() {
     // v9: above 100 % the whole cluster zooms (positions x bs as well as sizes) so enlarged buttons keep their spacing (no hit areas on top of each other),
     // then every centre is clamped so the disc stays fully on-screen
     const pm = Math.max(1, bs), mg = 4, half = d / 2;
-    const cx = clamp(L.x * k * pm, half + mg, W - half - mg), cy = clamp(L.y * k * (id === 'jump-btn' ? 1 : pm), half + mg, H - half - mg);   // JUMP is the top of the cluster: keep its height so it never climbs into the XP / wave text
+    const cyScale = id === 'jump-btn' ? (1 + (pm - 1) * 0.65) : id === 'class-btn' ? (1 + (pm - 1) * 0.80) : pm;
+    const cx = clamp(L.x * k * pm, half + mg, W - half - mg), cy = clamp(L.y * k * cyScale, half + mg, H - half - mg);   // v12: keep 5-button cluster non-overlapping even at 1.3x
     if (L.center) { el.style.left = 'calc(50% - ' + Math.round(half) + 'px)'; el.style.right = 'auto'; }
     else {
       const sd = opp ? other : side, od = opp ? side : other;
@@ -7587,7 +8686,7 @@ function measureHudObstacles() {
   // left-handed: the JUMP button mirrors to the top-left, right where the pause button / HUD column live -> slide those to the right of it (--hudx)
   document.documentElement.style.setProperty('--hudx', '0px');
   if (settings.lefty) { const j = $('jump-btn').getBoundingClientRect(); if (j.width && j.left < 100) document.documentElement.style.setProperty('--hudx', Math.max(0, Math.round(j.right + 8 - 12)) + 'px'); }
-  for (const id of ['shoot-btn', 'jump-btn', 'grenade-btn', 'super-btn', 'swap-btn']) {
+  for (const id of ['shoot-btn', 'jump-btn', 'class-btn', 'grenade-btn', 'super-btn', 'swap-btn']) {
     const el = $(id), prev = el.style.display; if (prev === 'none') el.style.display = 'flex';
     const r = el.getBoundingClientRect(); if (prev === 'none') el.style.display = prev;
     if (r.width) hudObstacles.push({ l: r.left, t: r.top, r: r.right, b: r.bottom });
@@ -7784,6 +8883,7 @@ bindBtn('jump-btn', doJump);
 bindGuarded('grenade-btn', throwGrenade, () => settings.nadeAct === 'hold' ? NADE_HOLD_MS : 0);
 bindGuarded('super-btn', useSuper, () => settings.superAct === 'hold' ? SUPER_HOLD_MS : 0);
 bindGuarded('swap-btn', cycleWeapon); bindGuarded('pause-btn', togglePause);
+{ const cb = $('class-btn'); if (cb) { cb.addEventListener('touchstart', e => { cb.classList.add('down'); useClassAbility(); e.preventDefault(); }, { passive: false }); cb.addEventListener('touchend', e => { cb.classList.remove('down'); e.preventDefault(); }, { passive: false }); cb.addEventListener('touchcancel', () => cb.classList.remove('down')); cb.addEventListener('click', () => { if (performance.now() - lastTouchAt > 800) useClassAbility(); }); } }
 // weapon name in the HUD: tap to cycle, or swipe up on it (also release-only)
 {
   const w = $('weapon'); let st = null;
@@ -7834,6 +8934,7 @@ window.addEventListener('keydown', e => {
   if (e.code === 'KeyI') toggleInventory();
   if (e.code === 'Space') { doJump(); e.preventDefault(); }
   if (e.code === 'KeyG') throwGrenade();
+  if (e.code === 'KeyC' && !e.repeat) useClassAbility();
   if (e.code === 'KeyF' && !e.repeat) interactNearest();
   if ((e.code === 'KeyN' || e.code === 'Enter') && !e.repeat) startNextWave();
   if (e.code === 'KeyQ' && !e.repeat) useSuper();
@@ -8046,10 +9147,11 @@ if (isIOS && !standalone && !fsAPI) $('ios-hint').style.display = 'block';
 let orientPaused = false;
 function handleOrientation() {
   const portrait = window.innerHeight > window.innerWidth;
-  $('orient-msg').style.display = portrait ? 'flex' : 'none';
+  const charUp = typeof charOpen === 'function' && charOpen();
+  $('orient-msg').style.display = (portrait && !charUp) ? 'flex' : 'none';
   // the rotate overlay must pause the game (and only un-pause what it paused itself)
   if (portrait && !paused) { paused = true; orientPaused = true; fireHeld = false; mouseHeld = false; }
-  else if (!portrait && orientPaused) { orientPaused = false; const open = ['pause-overlay', 'settings-overlay', 'inventory-overlay', 'shop-overlay', 'save-overlay', 'ms-overlay', 'fail-overlay'].some(id => { const e = $(id); return e && e.style.display && e.style.display !== 'none'; }); if (!open) paused = false; }
+  else if (!portrait && orientPaused) { orientPaused = false; const open = ['char-overlay', 'pause-overlay', 'settings-overlay', 'inventory-overlay', 'shop-overlay', 'save-overlay', 'ms-overlay', 'fail-overlay'].some(id => { const e = $(id); return e && e.style.display && e.style.display !== 'none'; }); if (!open) paused = false; }
   camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix();
   renderer.setSize(window.innerWidth, window.innerHeight);
   applyLayout();
@@ -8073,6 +9175,9 @@ function update(dt) {
   if ((fireHeld || mouseHeld) && w && w.auto) shoot();
   updateAutoFire(dt);
   if (grenadeCooldown > 0) grenadeCooldown = Math.max(0, grenadeCooldown - dt);
+  if (player.classCd > 0) player.classCd = Math.max(0, player.classCd - dt);
+  if (typeof updateGrenadeZones === 'function') updateGrenadeZones(dt);
+  { const nowMs = performance.now(); if (!update._cbRing || nowMs - update._cbRing > 100) { update._cbRing = nowMs; if (typeof updateClassBtnRing === 'function') updateClassBtnRing(); } }
   updatePlayerRegen(dt);
   updateLoot(dt);
   updateSuper(); updateOrbs(dt);
@@ -8098,12 +9203,16 @@ function frame(ts) {
 // =====================================================================
 //  INIT
 // =====================================================================
-if (!loadGame()) starterGear();
+if (!loadGame()) {
+  characters = []; activeChar = 0; inventory = []; equip = emptyEquip();
+  mats.glimmer = 150; mats.shards = 2; mats.ciphers = 0;
+}
 saveNotes.forEach((n, i) => setTimeout(() => toast(n, '#ffd45a'), 1800 + i * 2600));
 if (saveNotes.length) { const sn = $('save-note'); if (sn) sn.textContent = saveNotes.join(' ') + ' ' + sn.textContent; }
 recalcStats();
 player.health = player.maxHealth; player.shield = player.maxShield;
 refreshWeaponModel();
+updateClassBtnLabel();
 {
   const spawn = safeSpawns[safeSpawns.length - 1]; camera.position.set(spawn.x, 1.6, spawn.z); // (0,12): guaranteed clear
   // face the arena centre
@@ -8112,9 +9221,10 @@ refreshWeaponModel();
 applyFireMode();
 if (savedInter) wave = savedInter.w;
 else { wave = savedWave; }
-// boot: land on Mission Select with the saved Patrol held (CONTINUE WAVE n); nothing runs until the player picks
+// boot: v12 CL-1 opens character select (or forced class pick after v7->v8 migration) before Mission Select
 waveState = 'select'; held = { wave, inter: savedInter || null }; paused = true;
-openMissionSelect();
+if (characters.length === 1 && characters[0].cls === null) openClassPick({ forced: true, charIndex: 0 });
+else openCharSelect();
 if (saveStatus === 'migrated' || saveStatus === 'legacy') saveGame();   // write the upgraded save right away so a migration isn't redone (and re-backed-up) on every boot
 requestAnimationFrame(frame);
 
@@ -8144,7 +9254,7 @@ if (/[?&]qa=1(&|#|$)/.test(location.search)) (function () {
     n = Math.max(1, Math.round(num(n, 'wave')));
     if (inStrike() || waveState === 'select' || $('ms-overlay').style.display === 'flex') {
       if (inStrike()) { prog.active = null; STRIKE.stageState = 'over'; }
-      closeMissionSelect(); $('res-panel').style.display = 'none';
+      if (typeof closeCharSelect === 'function') closeCharSelect(); closeMissionSelect(); $('res-panel').style.display = 'none';
       held = { wave: n, inter: null }; resumePatrol();
     } else { clearField(false); wave = n; startWave(n); }
     return getState();
@@ -8152,7 +9262,7 @@ if (/[?&]qa=1(&|#|$)/.test(location.search)) (function () {
   function jumpToStage(n, tier) {
     n = Math.round(num(n, 'stage')); if (n < 1 || n > 4) throw new Error('__QA.jumpToStage: stage must be 1-4');
     tier = tier === undefined ? (inStrike() ? STRIKE.tier : 1) : Math.max(1, Math.min(5, Math.round(num(tier, 'tier'))));
-    closeMissionSelect(); startStrike('fallen_outpost', tier, n);
+    if (typeof closeCharSelect === 'function') closeCharSelect(); closeMissionSelect(); startStrike('fallen_outpost', tier, n);
     return getState();
   }
   function setSeed(n) {
@@ -8253,6 +9363,17 @@ if (/[?&]qa=1(&|#|$)/.test(location.search)) (function () {
   };
   console.log('[__QA] debug API enabled (?qa=1). See qa/QA-API.md');
 })();
+
+// v12 CL-1 QA helpers
+if (window.DFPS) Object.assign(window.DFPS, {
+  setClass: cls => { if (!CLASS_IDS.includes(cls)) return false; player.cls = cls; if (characters[activeChar]) characters[activeChar].cls = cls; recalcStats(); if (typeof updateClassBtnLabel === 'function') updateClassBtnLabel(); return true; },
+  characters: () => characters,
+  createCharacter: cls => createCharacter(cls),
+  switchCharacter: i => switchCharacter(i),
+  deleteCharacter: i => deleteCharacter(i),
+  getClassModelStats: cls => getClassModelStats(cls),
+  openCharSelect: () => openCharSelect()
+});
 </script>
 </body>
 </html>
